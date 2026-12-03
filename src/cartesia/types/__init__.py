@@ -40,6 +40,7 @@ from .pronunciation_dict import PronunciationDict as PronunciationDict
 from .stt_error_response import STTErrorResponse as STTErrorResponse
 from .stt_language_param import STTLanguageParam as STTLanguageParam
 from .supported_language import SupportedLanguage as SupportedLanguage
+from .voice_accent_param import VoiceAccentParam as VoiceAccentParam
 from .voice_clone_params import VoiceCloneParams as VoiceCloneParams
 from .websocket_response import WebsocketResponse as WebsocketResponse
 from .agent_create_params import AgentCreateParams as AgentCreateParams

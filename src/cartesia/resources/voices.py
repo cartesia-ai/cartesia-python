@@ -9,7 +9,6 @@ import httpx
 
 from ..types import (
     Gender,
-    VoiceAccent,
     LocalizeDialect,
     GenderPresentation,
     LocalizeTargetLanguage,
@@ -35,9 +34,9 @@ from ..pagination import SyncCursorIDPage, AsyncCursorIDPage
 from ..types.voice import Voice
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.gender import Gender
-from ..types.voice_accent import VoiceAccent
 from ..types.voice_metadata import VoiceMetadata
 from ..types.localize_dialect import LocalizeDialect
+from ..types.voice_accent_param import VoiceAccentParam
 from ..types.attach_voice_accent import AttachVoiceAccent
 from ..types.gender_presentation import GenderPresentation
 from ..types.list_accents_response import ListAccentsResponse
@@ -71,7 +70,7 @@ class VoicesResource(SyncAPIResource):
         self,
         id: str,
         *,
-        accent: Optional[VoiceAccent] | Omit = omit,
+        accent: Optional[VoiceAccentParam] | Omit = omit,
         description: str | Omit = omit,
         gender: Optional[GenderPresentation] | Omit = omit,
         name: str | Omit = omit,
@@ -92,7 +91,8 @@ class VoicesResource(SyncAPIResource):
           id: The ID of the voice.
 
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           description: The description of the voice.
 
@@ -285,7 +285,7 @@ class VoicesResource(SyncAPIResource):
         clip: FileTypes,
         language: SupportedLanguageParam,
         name: str,
-        accent: Optional[VoiceAccent] | Omit = omit,
+        accent: Optional[VoiceAccentParam] | Omit = omit,
         base_voice_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -307,7 +307,8 @@ class VoicesResource(SyncAPIResource):
           name: The name of the voice.
 
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           base_voice_id: Deprecated. The API ignores this field.
 
@@ -454,7 +455,7 @@ class VoicesResource(SyncAPIResource):
     def localize(
         self,
         *,
-        accent: VoiceAccent,
+        accent: VoiceAccentParam,
         name: str,
         voice_id: str,
         description: str | Omit = omit,
@@ -475,7 +476,8 @@ class VoicesResource(SyncAPIResource):
 
         Args:
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           name: The name of the new localized voice.
 
@@ -549,7 +551,7 @@ class AsyncVoicesResource(AsyncAPIResource):
         self,
         id: str,
         *,
-        accent: Optional[VoiceAccent] | Omit = omit,
+        accent: Optional[VoiceAccentParam] | Omit = omit,
         description: str | Omit = omit,
         gender: Optional[GenderPresentation] | Omit = omit,
         name: str | Omit = omit,
@@ -570,7 +572,8 @@ class AsyncVoicesResource(AsyncAPIResource):
           id: The ID of the voice.
 
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           description: The description of the voice.
 
@@ -763,7 +766,7 @@ class AsyncVoicesResource(AsyncAPIResource):
         clip: FileTypes,
         language: SupportedLanguageParam,
         name: str,
-        accent: Optional[VoiceAccent] | Omit = omit,
+        accent: Optional[VoiceAccentParam] | Omit = omit,
         base_voice_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -785,7 +788,8 @@ class AsyncVoicesResource(AsyncAPIResource):
           name: The name of the voice.
 
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           base_voice_id: Deprecated. The API ignores this field.
 
@@ -932,7 +936,7 @@ class AsyncVoicesResource(AsyncAPIResource):
     async def localize(
         self,
         *,
-        accent: VoiceAccent,
+        accent: VoiceAccentParam,
         name: str,
         voice_id: str,
         description: str | Omit = omit,
@@ -953,7 +957,8 @@ class AsyncVoicesResource(AsyncAPIResource):
 
         Args:
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           name: The name of the new localized voice.
 

@@ -74,7 +74,8 @@ class Voice(BaseModel):
     accent: Optional[VoiceAccent] = None
     """Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
 
-    Display names are rejected on this API version.
+    Display names are rejected on this API version. The SDK lists the accents it was
+    generated with; newer ids from GET /accents are accepted too.
     """
 
     country: Optional[str] = None

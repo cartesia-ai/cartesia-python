@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Optional
 from typing_extensions import Required, TypedDict
 
-from .voice_accent import VoiceAccent
+from .voice_accent_param import VoiceAccentParam
 from .fine_tune_base_model import FineTuneBaseModel
 
 __all__ = ["FineTuneCreateParams"]
@@ -32,8 +32,9 @@ class FineTuneCreateParams(TypedDict, total=False):
     name: Required[str]
     """Name for the new fine-tune"""
 
-    accent: Optional[VoiceAccent]
+    accent: Optional[VoiceAccentParam]
     """Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
 
-    Display names are rejected on this API version.
+    Display names are rejected on this API version. The SDK lists the accents it was
+    generated with; newer ids from GET /accents are accepted too.
     """
