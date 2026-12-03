@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from typing import Any, Mapping, Iterator, Optional, AsyncIterator, cast
 from typing_extensions import deprecated
 
@@ -57,6 +58,17 @@ from ..types.supported_language_param import SupportedLanguageParam
 from ..types.websocket_connection_options import WebsocketConnectionOptions
 
 __all__ = ["TTSResource", "AsyncTTSResource"]
+
+
+def _warn_deprecated_voice_controls(voice: Any) -> None:
+    if isinstance(voice, Mapping) and (
+        "experimental_controls" in voice or "__experimental_controls" in voice
+    ):
+        warnings.warn(
+            "voice['experimental_controls'] is ignored in cartesia 4.x; pass generation_config={'speed': ...} instead.",
+            DeprecationWarning,
+            stacklevel=3,
+        )
 
 
 class TTSResource(SyncAPIResource):
@@ -153,6 +165,7 @@ class TTSResource(SyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        _warn_deprecated_voice_controls(voice)
         extra_headers = {"Accept": "audio/wav", **(extra_headers or {})}
         return self._post(
             "/tts/bytes",
@@ -576,6 +589,7 @@ class AsyncTTSResource(AsyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        _warn_deprecated_voice_controls(voice)
         extra_headers = {"Accept": "audio/wav", **(extra_headers or {})}
         return await self._post(
             "/tts/bytes",
