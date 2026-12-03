@@ -189,6 +189,8 @@ class TTSResource(SyncAPIResource):
         add_timestamps: Optional[bool] | Omit = omit,
         context_id: Optional[str] | Omit = omit,
         generation_config: GenerationConfigParam | Omit = omit,
+        history: Optional[str] | Omit = omit,
+        include_history: bool | Omit = omit,
         language: Optional[SupportedLanguageParam] | Omit = omit,
         locale: Optional[str] | Omit = omit,
         normalization: Optional[str] | Omit = omit,
@@ -232,7 +234,8 @@ class TTSResource(SyncAPIResource):
               timestamps will be produced at all. If `true`, the server will return timestamp
               events containing word-level timing information.
 
-          context_id: Optional context ID for this request.
+          context_id: A request identifier echoed in SSE events. To carry speech history across SSE
+              requests, use `history`.
 
           generation_config: Configure the various attributes of the generated speech. These are only for
               `sonic-3` and have no effect on earlier models.
@@ -240,6 +243,13 @@ class TTSResource(SyncAPIResource):
               See
               [Volume, Speed, and Emotion in Sonic-3](https://docs.cartesia.ai/build-with-cartesia/sonic-3/volume-speed-emotion)
               for a guide on this option.
+
+          history: The opaque `history` token from a previous SSE `done` event for the same model
+              and voice. Supplying a token also requests a new one. If the token is invalid,
+              expired, or bound to a different model or voice, generation starts without prior
+              history.
+
+          include_history: Request a continuation token in the final `done` event.
 
           language: The transcript's language. A request may set `language` or `locale`, never both.
 
@@ -281,6 +291,8 @@ class TTSResource(SyncAPIResource):
                     "add_timestamps": add_timestamps,
                     "context_id": context_id,
                     "generation_config": generation_config,
+                    "history": history,
+                    "include_history": include_history,
                     "language": language,
                     "locale": locale,
                     "normalization": normalization,
@@ -612,6 +624,8 @@ class AsyncTTSResource(AsyncAPIResource):
         add_timestamps: Optional[bool] | Omit = omit,
         context_id: Optional[str] | Omit = omit,
         generation_config: GenerationConfigParam | Omit = omit,
+        history: Optional[str] | Omit = omit,
+        include_history: bool | Omit = omit,
         language: Optional[SupportedLanguageParam] | Omit = omit,
         locale: Optional[str] | Omit = omit,
         normalization: Optional[str] | Omit = omit,
@@ -655,7 +669,8 @@ class AsyncTTSResource(AsyncAPIResource):
               timestamps will be produced at all. If `true`, the server will return timestamp
               events containing word-level timing information.
 
-          context_id: Optional context ID for this request.
+          context_id: A request identifier echoed in SSE events. To carry speech history across SSE
+              requests, use `history`.
 
           generation_config: Configure the various attributes of the generated speech. These are only for
               `sonic-3` and have no effect on earlier models.
@@ -663,6 +678,13 @@ class AsyncTTSResource(AsyncAPIResource):
               See
               [Volume, Speed, and Emotion in Sonic-3](https://docs.cartesia.ai/build-with-cartesia/sonic-3/volume-speed-emotion)
               for a guide on this option.
+
+          history: The opaque `history` token from a previous SSE `done` event for the same model
+              and voice. Supplying a token also requests a new one. If the token is invalid,
+              expired, or bound to a different model or voice, generation starts without prior
+              history.
+
+          include_history: Request a continuation token in the final `done` event.
 
           language: The transcript's language. A request may set `language` or `locale`, never both.
 
@@ -704,6 +726,8 @@ class AsyncTTSResource(AsyncAPIResource):
                     "add_timestamps": add_timestamps,
                     "context_id": context_id,
                     "generation_config": generation_config,
+                    "history": history,
+                    "include_history": include_history,
                     "language": language,
                     "locale": locale,
                     "normalization": normalization,

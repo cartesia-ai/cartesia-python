@@ -138,6 +138,13 @@ class TTSSSEDoneEvent(_TTSSSEEventBase):
     context_id: Optional[str] = None
     """The context ID echoed back from the request, if one was provided."""
 
+    history: Optional[str] = None
+    """An opaque continuation token.
+
+    This field is optional even when requested. Pass it as `history` in the next SSE
+    request to carry forward the available speech history.
+    """
+
 
 class TTSSSEErrorEvent(_TTSSSEEventBase):
     """Error information for the TTS SSE request."""

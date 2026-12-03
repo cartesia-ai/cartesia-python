@@ -50,7 +50,10 @@ class TTSGenerateSSEParams(TypedDict, total=False):
     """
 
     context_id: Optional[str]
-    """Optional context ID for this request."""
+    """A request identifier echoed in SSE events.
+
+    To carry speech history across SSE requests, use `history`.
+    """
 
     generation_config: GenerationConfigParam
     """Configure the various attributes of the generated speech.
@@ -61,6 +64,17 @@ class TTSGenerateSSEParams(TypedDict, total=False):
     [Volume, Speed, and Emotion in Sonic-3](https://docs.cartesia.ai/build-with-cartesia/sonic-3/volume-speed-emotion)
     for a guide on this option.
     """
+
+    history: Optional[str]
+    """
+    The opaque `history` token from a previous SSE `done` event for the same model
+    and voice. Supplying a token also requests a new one. If the token is invalid,
+    expired, or bound to a different model or voice, generation starts without prior
+    history.
+    """
+
+    include_history: bool
+    """Request a continuation token in the final `done` event."""
 
     language: Optional[SupportedLanguageParam]
     """The transcript's language.
