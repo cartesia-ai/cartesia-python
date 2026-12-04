@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.2.0...v5.3.0) (2026-12-03)
+
+
+### Features
+
+* **voices:** accept accent ids added after the SDK was generated ([03f15db](https://github.com/cartesia-ai/cartesia-python/commit/03f15db0ebc17528ada4d60a0ec9db142022f5ad))
+
 ## [5.2.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.1.0...v5.2.0) (2026-11-18)
 
 
