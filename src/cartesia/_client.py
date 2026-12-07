@@ -53,18 +53,24 @@ if TYPE_CHECKING:
         agents,
         models,
         voices,
+        whoami,
+        balance,
         datasets,
         watermark,
         fine_tunes,
+        concurrency,
         access_token,
         pronunciation_dicts,
     )
     from .resources.tts import TTSResource, AsyncTTSResource
     from .resources.models import ModelsResource, AsyncModelsResource
     from .resources.voices import VoicesResource, AsyncVoicesResource
+    from .resources.whoami import WhoamiResource, AsyncWhoamiResource
+    from .resources.balance import BalanceResource, AsyncBalanceResource
     from .resources.stt.stt import STTResource, AsyncSTTResource
     from .resources.watermark import WatermarkResource, AsyncWatermarkResource
     from .resources.fine_tunes import FineTunesResource, AsyncFineTunesResource
+    from .resources.concurrency import ConcurrencyResource, AsyncConcurrencyResource
     from .resources.usage.usage import UsageResource, AsyncUsageResource
     from .resources.access_token import AccessTokenResource, AsyncAccessTokenResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
@@ -164,10 +170,28 @@ class Cartesia(SyncAPIClient):
         return AgentsResource(self)
 
     @cached_property
+    def balance(self) -> BalanceResource:
+        from .resources.balance import BalanceResource
+
+        return BalanceResource(self)
+
+    @cached_property
+    def concurrency(self) -> ConcurrencyResource:
+        from .resources.concurrency import ConcurrencyResource
+
+        return ConcurrencyResource(self)
+
+    @cached_property
     def usage(self) -> UsageResource:
         from .resources.usage import UsageResource
 
         return UsageResource(self)
+
+    @cached_property
+    def whoami(self) -> WhoamiResource:
+        from .resources.whoami import WhoamiResource
+
+        return WhoamiResource(self)
 
     @cached_property
     def access_token(self) -> AccessTokenResource:
@@ -472,10 +496,28 @@ class AsyncCartesia(AsyncAPIClient):
         return AsyncAgentsResource(self)
 
     @cached_property
+    def balance(self) -> AsyncBalanceResource:
+        from .resources.balance import AsyncBalanceResource
+
+        return AsyncBalanceResource(self)
+
+    @cached_property
+    def concurrency(self) -> AsyncConcurrencyResource:
+        from .resources.concurrency import AsyncConcurrencyResource
+
+        return AsyncConcurrencyResource(self)
+
+    @cached_property
     def usage(self) -> AsyncUsageResource:
         from .resources.usage import AsyncUsageResource
 
         return AsyncUsageResource(self)
+
+    @cached_property
+    def whoami(self) -> AsyncWhoamiResource:
+        from .resources.whoami import AsyncWhoamiResource
+
+        return AsyncWhoamiResource(self)
 
     @cached_property
     def access_token(self) -> AsyncAccessTokenResource:
@@ -716,10 +758,28 @@ class CartesiaWithRawResponse:
         return AgentsResourceWithRawResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.BalanceResourceWithRawResponse:
+        from .resources.balance import BalanceResourceWithRawResponse
+
+        return BalanceResourceWithRawResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.ConcurrencyResourceWithRawResponse:
+        from .resources.concurrency import ConcurrencyResourceWithRawResponse
+
+        return ConcurrencyResourceWithRawResponse(self._client.concurrency)
+
+    @cached_property
     def usage(self) -> usage.UsageResourceWithRawResponse:
         from .resources.usage import UsageResourceWithRawResponse
 
         return UsageResourceWithRawResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.WhoamiResourceWithRawResponse:
+        from .resources.whoami import WhoamiResourceWithRawResponse
+
+        return WhoamiResourceWithRawResponse(self._client.whoami)
 
     @cached_property
     def access_token(self) -> access_token.AccessTokenResourceWithRawResponse:
@@ -793,10 +853,28 @@ class AsyncCartesiaWithRawResponse:
         return AsyncAgentsResourceWithRawResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.AsyncBalanceResourceWithRawResponse:
+        from .resources.balance import AsyncBalanceResourceWithRawResponse
+
+        return AsyncBalanceResourceWithRawResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.AsyncConcurrencyResourceWithRawResponse:
+        from .resources.concurrency import AsyncConcurrencyResourceWithRawResponse
+
+        return AsyncConcurrencyResourceWithRawResponse(self._client.concurrency)
+
+    @cached_property
     def usage(self) -> usage.AsyncUsageResourceWithRawResponse:
         from .resources.usage import AsyncUsageResourceWithRawResponse
 
         return AsyncUsageResourceWithRawResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.AsyncWhoamiResourceWithRawResponse:
+        from .resources.whoami import AsyncWhoamiResourceWithRawResponse
+
+        return AsyncWhoamiResourceWithRawResponse(self._client.whoami)
 
     @cached_property
     def access_token(self) -> access_token.AsyncAccessTokenResourceWithRawResponse:
@@ -870,10 +948,28 @@ class CartesiaWithStreamedResponse:
         return AgentsResourceWithStreamingResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.BalanceResourceWithStreamingResponse:
+        from .resources.balance import BalanceResourceWithStreamingResponse
+
+        return BalanceResourceWithStreamingResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.ConcurrencyResourceWithStreamingResponse:
+        from .resources.concurrency import ConcurrencyResourceWithStreamingResponse
+
+        return ConcurrencyResourceWithStreamingResponse(self._client.concurrency)
+
+    @cached_property
     def usage(self) -> usage.UsageResourceWithStreamingResponse:
         from .resources.usage import UsageResourceWithStreamingResponse
 
         return UsageResourceWithStreamingResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.WhoamiResourceWithStreamingResponse:
+        from .resources.whoami import WhoamiResourceWithStreamingResponse
+
+        return WhoamiResourceWithStreamingResponse(self._client.whoami)
 
     @cached_property
     def access_token(self) -> access_token.AccessTokenResourceWithStreamingResponse:
@@ -947,10 +1043,28 @@ class AsyncCartesiaWithStreamedResponse:
         return AsyncAgentsResourceWithStreamingResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.AsyncBalanceResourceWithStreamingResponse:
+        from .resources.balance import AsyncBalanceResourceWithStreamingResponse
+
+        return AsyncBalanceResourceWithStreamingResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.AsyncConcurrencyResourceWithStreamingResponse:
+        from .resources.concurrency import AsyncConcurrencyResourceWithStreamingResponse
+
+        return AsyncConcurrencyResourceWithStreamingResponse(self._client.concurrency)
+
+    @cached_property
     def usage(self) -> usage.AsyncUsageResourceWithStreamingResponse:
         from .resources.usage import AsyncUsageResourceWithStreamingResponse
 
         return AsyncUsageResourceWithStreamingResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.AsyncWhoamiResourceWithStreamingResponse:
+        from .resources.whoami import AsyncWhoamiResourceWithStreamingResponse
+
+        return AsyncWhoamiResourceWithStreamingResponse(self._client.whoami)
 
     @cached_property
     def access_token(self) -> access_token.AsyncAccessTokenResourceWithStreamingResponse:

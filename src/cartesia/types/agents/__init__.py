@@ -10,6 +10,7 @@ from .webhook import Webhook as Webhook
 from .agent_call import AgentCall as AgentCall
 from .call_batch import CallBatch as CallBatch
 from .phone_number import PhoneNumber as PhoneNumber
+from .managed_webhook import ManagedWebhook as ManagedWebhook
 from .agent_transcript import AgentTranscript as AgentTranscript
 from .call_list_params import CallListParams as CallListParams
 from .tool_list_params import ToolListParams as ToolListParams
@@ -38,9 +39,14 @@ from .webhook_retrieve_response import WebhookRetrieveResponse as WebhookRetriev
 from .phone_number_import_params import PhoneNumberImportParams as PhoneNumberImportParams
 from .phone_number_list_response import PhoneNumberListResponse as PhoneNumberListResponse
 from .phone_number_update_params import PhoneNumberUpdateParams as PhoneNumberUpdateParams
+from .managed_webhook_list_params import ManagedWebhookListParams as ManagedWebhookListParams
 from .session_create_webrtc_params import SessionCreateWebrtcParams as SessionCreateWebrtcParams
+from .managed_webhook_create_params import ManagedWebhookCreateParams as ManagedWebhookCreateParams
+from .managed_webhook_list_response import ManagedWebhookListResponse as ManagedWebhookListResponse
+from .managed_webhook_update_params import ManagedWebhookUpdateParams as ManagedWebhookUpdateParams
 from .phone_number_provision_params import PhoneNumberProvisionParams as PhoneNumberProvisionParams
 from .session_create_webrtc_response import SessionCreateWebrtcResponse as SessionCreateWebrtcResponse
+from .managed_webhook_create_response import ManagedWebhookCreateResponse as ManagedWebhookCreateResponse
 from .phone_number_provision_response import PhoneNumberProvisionResponse as PhoneNumberProvisionResponse
 from .session_create_websocket_params import SessionCreateWebsocketParams as SessionCreateWebsocketParams
 from .session_create_websocket_response import SessionCreateWebsocketResponse as SessionCreateWebsocketResponse

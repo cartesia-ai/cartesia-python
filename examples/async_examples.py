@@ -389,9 +389,7 @@ async def tts_async_concurrent_contexts(client: AsyncCartesia) -> None:
         # Create 3 contexts
         contexts: list[AsyncWebSocketContext] = []
         for i in range(3):
-            ctx = connection.context(
-                model_id="sonic-latest", voice=voice_id, output_format=output_format
-            )
+            ctx = connection.context(model_id="sonic-latest", voice=voice_id, output_format=output_format)
             contexts.append(ctx)
             print(f"Created context {i}: {ctx._context_id}")
 
