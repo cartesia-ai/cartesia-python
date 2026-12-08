@@ -94,6 +94,21 @@ Methods:
 - <code title="get /v1/agents/{agent_id}/versions/{version_id}">client.agents.versions.<a href="./src/cartesia/resources/agents/versions.py">retrieve</a>(version_id, \*, agent_id) -> <a href="./src/cartesia/types/agents/version.py">Version</a></code>
 - <code title="get /v1/agents/{agent_id}/versions">client.agents.versions.<a href="./src/cartesia/resources/agents/versions.py">list</a>(agent_id, \*\*<a href="src/cartesia/types/agents/version_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/version.py">SyncCursorIDPage[Version]</a></code>
 
+## TrafficAllocations
+
+Types:
+
+```python
+from cartesia.types.agents import TrafficAllocation
+```
+
+Methods:
+
+- <code title="get /agents/{agent_id}/traffic-allocation">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">retrieve</a>(agent_id) -> <a href="./src/cartesia/types/agents/traffic_allocation.py">TrafficAllocation</a></code>
+- <code title="put /agents/{agent_id}/traffic-allocation">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">update</a>(agent_id, \*\*<a href="src/cartesia/types/agents/traffic_allocation_update_params.py">params</a>) -> <a href="./src/cartesia/types/agents/traffic_allocation.py">TrafficAllocation</a></code>
+- <code title="get /agents/{agent_id}/traffic-allocations">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">list</a>(agent_id, \*\*<a href="src/cartesia/types/agents/traffic_allocation_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/traffic_allocation.py">SyncCursorIDPage[TrafficAllocation]</a></code>
+- <code title="delete /agents/{agent_id}/traffic-allocation">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">clear</a>(agent_id) -> None</code>
+
 ## Calls
 
 Types:

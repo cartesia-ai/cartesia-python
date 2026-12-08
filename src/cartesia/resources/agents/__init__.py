@@ -88,6 +88,14 @@ from .managed_webhooks import (
     ManagedWebhooksResourceWithStreamingResponse,
     AsyncManagedWebhooksResourceWithStreamingResponse,
 )
+from .traffic_allocations import (
+    TrafficAllocationsResource,
+    AsyncTrafficAllocationsResource,
+    TrafficAllocationsResourceWithRawResponse,
+    AsyncTrafficAllocationsResourceWithRawResponse,
+    TrafficAllocationsResourceWithStreamingResponse,
+    AsyncTrafficAllocationsResourceWithStreamingResponse,
+)
 
 __all__ = [
     "ModelsResource",
@@ -114,6 +122,12 @@ __all__ = [
     "AsyncVersionsResourceWithRawResponse",
     "VersionsResourceWithStreamingResponse",
     "AsyncVersionsResourceWithStreamingResponse",
+    "TrafficAllocationsResource",
+    "AsyncTrafficAllocationsResource",
+    "TrafficAllocationsResourceWithRawResponse",
+    "AsyncTrafficAllocationsResourceWithRawResponse",
+    "TrafficAllocationsResourceWithStreamingResponse",
+    "AsyncTrafficAllocationsResourceWithStreamingResponse",
     "CallsResource",
     "AsyncCallsResource",
     "CallsResourceWithRawResponse",

@@ -21,6 +21,7 @@ from .metric_list_params import MetricListParams as MetricListParams
 from .tool_create_params import ToolCreateParams as ToolCreateParams
 from .tool_list_response import ToolListResponse as ToolListResponse
 from .tool_update_params import ToolUpdateParams as ToolUpdateParams
+from .traffic_allocation import TrafficAllocation as TrafficAllocation
 from .webhook_body_param import WebhookBodyParam as WebhookBodyParam
 from .version_list_params import VersionListParams as VersionListParams
 from .webhook_list_params import WebhookListParams as WebhookListParams
@@ -46,9 +47,11 @@ from .managed_webhook_list_response import ManagedWebhookListResponse as Managed
 from .managed_webhook_update_params import ManagedWebhookUpdateParams as ManagedWebhookUpdateParams
 from .phone_number_provision_params import PhoneNumberProvisionParams as PhoneNumberProvisionParams
 from .session_create_webrtc_response import SessionCreateWebrtcResponse as SessionCreateWebrtcResponse
+from .traffic_allocation_list_params import TrafficAllocationListParams as TrafficAllocationListParams
 from .managed_webhook_create_response import ManagedWebhookCreateResponse as ManagedWebhookCreateResponse
 from .phone_number_provision_response import PhoneNumberProvisionResponse as PhoneNumberProvisionResponse
 from .session_create_websocket_params import SessionCreateWebsocketParams as SessionCreateWebsocketParams
+from .traffic_allocation_update_params import TrafficAllocationUpdateParams as TrafficAllocationUpdateParams
 from .session_create_websocket_response import SessionCreateWebsocketResponse as SessionCreateWebsocketResponse
 from .phone_number_provisioning_usage_response import (
     PhoneNumberProvisioningUsageResponse as PhoneNumberProvisioningUsageResponse,
