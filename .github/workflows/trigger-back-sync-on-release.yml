@@ -1,8 +1,12 @@
-name: Trigger staging back-sync on release
+name: Trigger staging back-sync
 
-# On a published release, notify the staging repo to sync from production immediately.
+# Notify the staging repo to sync from production: on every push to `main`
+# (prod-pushed) and on a published release (prod-released), so staging picks up
+# production's commits right away.
 # This workflow is dispatch-only: it cannot write production or staging contents.
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch: {}
@@ -37,10 +41,12 @@ jobs:
         env:
           DISPATCH_TOKEN: ${{ steps.staging-token.outputs.token }}
           REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           [ -n "${DISPATCH_TOKEN:-}" ] || { echo "staging-token was not minted" >&2; exit 1; }
-          payload=$(jq -n --arg ref "$REF_NAME" '{event_type:"prod-released",client_payload:{ref:$ref}}')
+          if [ "$EVENT_NAME" = "push" ]; then event_type=prod-pushed; else event_type=prod-released; fi
+          payload=$(jq -n --arg type "$event_type" --arg ref "$REF_NAME" '{event_type:$type,client_payload:{ref:$ref}}')
           code=$(curl -sS -o /tmp/dispatch.txt -w '%{http_code}' -X POST \
             -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
