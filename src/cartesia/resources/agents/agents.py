@@ -76,6 +76,22 @@ from .metrics.metrics import (
     MetricsResourceWithStreamingResponse,
     AsyncMetricsResourceWithStreamingResponse,
 )
+from .managed_webhooks import (
+    ManagedWebhooksResource,
+    AsyncManagedWebhooksResource,
+    ManagedWebhooksResourceWithRawResponse,
+    AsyncManagedWebhooksResourceWithRawResponse,
+    ManagedWebhooksResourceWithStreamingResponse,
+    AsyncManagedWebhooksResourceWithStreamingResponse,
+)
+from .traffic_allocations import (
+    TrafficAllocationsResource,
+    AsyncTrafficAllocationsResource,
+    TrafficAllocationsResourceWithRawResponse,
+    AsyncTrafficAllocationsResourceWithRawResponse,
+    TrafficAllocationsResourceWithStreamingResponse,
+    AsyncTrafficAllocationsResourceWithStreamingResponse,
+)
 from ...types.agent_summary import AgentSummary
 from .phone_numbers.phone_numbers import (
     PhoneNumbersResource,
@@ -107,8 +123,16 @@ class AgentsResource(SyncAPIResource):
         return ToolsResource(self._client)
 
     @cached_property
+    def managed_webhooks(self) -> ManagedWebhooksResource:
+        return ManagedWebhooksResource(self._client)
+
+    @cached_property
     def versions(self) -> VersionsResource:
         return VersionsResource(self._client)
+
+    @cached_property
+    def traffic_allocations(self) -> TrafficAllocationsResource:
+        return TrafficAllocationsResource(self._client)
 
     @cached_property
     def calls(self) -> CallsResource:
@@ -396,8 +420,16 @@ class AsyncAgentsResource(AsyncAPIResource):
         return AsyncToolsResource(self._client)
 
     @cached_property
+    def managed_webhooks(self) -> AsyncManagedWebhooksResource:
+        return AsyncManagedWebhooksResource(self._client)
+
+    @cached_property
     def versions(self) -> AsyncVersionsResource:
         return AsyncVersionsResource(self._client)
+
+    @cached_property
+    def traffic_allocations(self) -> AsyncTrafficAllocationsResource:
+        return AsyncTrafficAllocationsResource(self._client)
 
     @cached_property
     def calls(self) -> AsyncCallsResource:
@@ -704,8 +736,16 @@ class AgentsResourceWithRawResponse:
         return ToolsResourceWithRawResponse(self._agents.tools)
 
     @cached_property
+    def managed_webhooks(self) -> ManagedWebhooksResourceWithRawResponse:
+        return ManagedWebhooksResourceWithRawResponse(self._agents.managed_webhooks)
+
+    @cached_property
     def versions(self) -> VersionsResourceWithRawResponse:
         return VersionsResourceWithRawResponse(self._agents.versions)
+
+    @cached_property
+    def traffic_allocations(self) -> TrafficAllocationsResourceWithRawResponse:
+        return TrafficAllocationsResourceWithRawResponse(self._agents.traffic_allocations)
 
     @cached_property
     def calls(self) -> CallsResourceWithRawResponse:
@@ -761,8 +801,16 @@ class AsyncAgentsResourceWithRawResponse:
         return AsyncToolsResourceWithRawResponse(self._agents.tools)
 
     @cached_property
+    def managed_webhooks(self) -> AsyncManagedWebhooksResourceWithRawResponse:
+        return AsyncManagedWebhooksResourceWithRawResponse(self._agents.managed_webhooks)
+
+    @cached_property
     def versions(self) -> AsyncVersionsResourceWithRawResponse:
         return AsyncVersionsResourceWithRawResponse(self._agents.versions)
+
+    @cached_property
+    def traffic_allocations(self) -> AsyncTrafficAllocationsResourceWithRawResponse:
+        return AsyncTrafficAllocationsResourceWithRawResponse(self._agents.traffic_allocations)
 
     @cached_property
     def calls(self) -> AsyncCallsResourceWithRawResponse:
@@ -818,8 +866,16 @@ class AgentsResourceWithStreamingResponse:
         return ToolsResourceWithStreamingResponse(self._agents.tools)
 
     @cached_property
+    def managed_webhooks(self) -> ManagedWebhooksResourceWithStreamingResponse:
+        return ManagedWebhooksResourceWithStreamingResponse(self._agents.managed_webhooks)
+
+    @cached_property
     def versions(self) -> VersionsResourceWithStreamingResponse:
         return VersionsResourceWithStreamingResponse(self._agents.versions)
+
+    @cached_property
+    def traffic_allocations(self) -> TrafficAllocationsResourceWithStreamingResponse:
+        return TrafficAllocationsResourceWithStreamingResponse(self._agents.traffic_allocations)
 
     @cached_property
     def calls(self) -> CallsResourceWithStreamingResponse:
@@ -875,8 +931,16 @@ class AsyncAgentsResourceWithStreamingResponse:
         return AsyncToolsResourceWithStreamingResponse(self._agents.tools)
 
     @cached_property
+    def managed_webhooks(self) -> AsyncManagedWebhooksResourceWithStreamingResponse:
+        return AsyncManagedWebhooksResourceWithStreamingResponse(self._agents.managed_webhooks)
+
+    @cached_property
     def versions(self) -> AsyncVersionsResourceWithStreamingResponse:
         return AsyncVersionsResourceWithStreamingResponse(self._agents.versions)
+
+    @cached_property
+    def traffic_allocations(self) -> AsyncTrafficAllocationsResourceWithStreamingResponse:
+        return AsyncTrafficAllocationsResourceWithStreamingResponse(self._agents.traffic_allocations)
 
     @cached_property
     def calls(self) -> AsyncCallsResourceWithStreamingResponse:

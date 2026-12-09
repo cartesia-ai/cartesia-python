@@ -61,6 +61,26 @@ Methods:
 - <code title="get /v1/agents/tools">client.agents.tools.<a href="./src/cartesia/resources/agents/tools.py">list</a>(\*\*<a href="src/cartesia/types/agents/tool_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/tool_list_response.py">ToolListResponse</a></code>
 - <code title="delete /v1/agents/tools/{tool_id}">client.agents.tools.<a href="./src/cartesia/resources/agents/tools.py">delete</a>(tool_id) -> None</code>
 
+## ManagedWebhooks
+
+Types:
+
+```python
+from cartesia.types.agents import (
+    ManagedWebhook,
+    ManagedWebhookCreateResponse,
+    ManagedWebhookListResponse,
+)
+```
+
+Methods:
+
+- <code title="post /v1/agents/webhooks">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">create</a>(\*\*<a href="src/cartesia/types/agents/managed_webhook_create_params.py">params</a>) -> <a href="./src/cartesia/types/agents/managed_webhook_create_response.py">ManagedWebhookCreateResponse</a></code>
+- <code title="get /v1/agents/webhooks/{webhook_id}">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">retrieve</a>(webhook_id) -> <a href="./src/cartesia/types/agents/managed_webhook.py">ManagedWebhook</a></code>
+- <code title="patch /v1/agents/webhooks/{webhook_id}">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">update</a>(webhook_id, \*\*<a href="src/cartesia/types/agents/managed_webhook_update_params.py">params</a>) -> <a href="./src/cartesia/types/agents/managed_webhook.py">ManagedWebhook</a></code>
+- <code title="get /v1/agents/webhooks">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">list</a>(\*\*<a href="src/cartesia/types/agents/managed_webhook_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/managed_webhook_list_response.py">ManagedWebhookListResponse</a></code>
+- <code title="delete /v1/agents/webhooks/{webhook_id}">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">delete</a>(webhook_id) -> None</code>
+
 ## Versions
 
 Types:
@@ -73,6 +93,21 @@ Methods:
 
 - <code title="get /v1/agents/{agent_id}/versions/{version_id}">client.agents.versions.<a href="./src/cartesia/resources/agents/versions.py">retrieve</a>(version_id, \*, agent_id) -> <a href="./src/cartesia/types/agents/version.py">Version</a></code>
 - <code title="get /v1/agents/{agent_id}/versions">client.agents.versions.<a href="./src/cartesia/resources/agents/versions.py">list</a>(agent_id, \*\*<a href="src/cartesia/types/agents/version_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/version.py">SyncCursorIDPage[Version]</a></code>
+
+## TrafficAllocations
+
+Types:
+
+```python
+from cartesia.types.agents import TrafficAllocation
+```
+
+Methods:
+
+- <code title="get /agents/{agent_id}/traffic-allocation">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">retrieve</a>(agent_id) -> <a href="./src/cartesia/types/agents/traffic_allocation.py">TrafficAllocation</a></code>
+- <code title="put /agents/{agent_id}/traffic-allocation">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">update</a>(agent_id, \*\*<a href="src/cartesia/types/agents/traffic_allocation_update_params.py">params</a>) -> <a href="./src/cartesia/types/agents/traffic_allocation.py">TrafficAllocation</a></code>
+- <code title="get /agents/{agent_id}/traffic-allocations">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">list</a>(agent_id, \*\*<a href="src/cartesia/types/agents/traffic_allocation_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/traffic_allocation.py">SyncCursorIDPage[TrafficAllocation]</a></code>
+- <code title="delete /agents/{agent_id}/traffic-allocation">client.agents.traffic_allocations.<a href="./src/cartesia/resources/agents/traffic_allocations.py">clear</a>(agent_id) -> None</code>
 
 ## Calls
 
@@ -254,6 +289,30 @@ Methods:
 - <code title="post /agents/documents/bulk">client.agents.knowledge_base.documents.<a href="./src/cartesia/resources/agents/knowledge_base/documents.py">create_bulk</a>(\*\*<a href="src/cartesia/types/agents/knowledge_base/document_create_bulk_params.py">params</a>) -> <a href="./src/cartesia/types/agents/knowledge_base/document_create_bulk_response.py">DocumentCreateBulkResponse</a></code>
 - <code title="post /agents/documents/{document_id}/retry">client.agents.knowledge_base.documents.<a href="./src/cartesia/resources/agents/knowledge_base/documents.py">retry</a>(document_id) -> <a href="./src/cartesia/types/agents/knowledge_base/document.py">Document</a></code>
 
+# Balance
+
+Types:
+
+```python
+from cartesia.types import BalanceRetrieveResponse
+```
+
+Methods:
+
+- <code title="get /balance">client.balance.<a href="./src/cartesia/resources/balance.py">retrieve</a>() -> <a href="./src/cartesia/types/balance_retrieve_response.py">BalanceRetrieveResponse</a></code>
+
+# Concurrency
+
+Types:
+
+```python
+from cartesia.types import ConcurrencyRetrieveResponse
+```
+
+Methods:
+
+- <code title="get /concurrency">client.concurrency.<a href="./src/cartesia/resources/concurrency.py">retrieve</a>() -> <a href="./src/cartesia/types/concurrency_retrieve_response.py">ConcurrencyRetrieveResponse</a></code>
+
 # Usage
 
 ## Agents
@@ -279,6 +338,30 @@ from cartesia.types.usage import CreditRetrieveResponse
 Methods:
 
 - <code title="get /usage/credits">client.usage.credits.<a href="./src/cartesia/resources/usage/credits.py">retrieve</a>(\*\*<a href="src/cartesia/types/usage/credit_retrieve_params.py">params</a>) -> <a href="./src/cartesia/types/usage/credit_retrieve_response.py">CreditRetrieveResponse</a></code>
+
+## Concurrency
+
+Types:
+
+```python
+from cartesia.types.usage import ConcurrencyRetrieveResponse
+```
+
+Methods:
+
+- <code title="get /usage/concurrency">client.usage.concurrency.<a href="./src/cartesia/resources/usage/concurrency.py">retrieve</a>(\*\*<a href="src/cartesia/types/usage/concurrency_retrieve_params.py">params</a>) -> <a href="./src/cartesia/types/usage/concurrency_retrieve_response.py">ConcurrencyRetrieveResponse</a></code>
+
+# Whoami
+
+Types:
+
+```python
+from cartesia.types import Whoami
+```
+
+Methods:
+
+- <code title="get /whoami">client.whoami.<a href="./src/cartesia/resources/whoami.py">retrieve</a>() -> <a href="./src/cartesia/types/whoami.py">Whoami</a></code>
 
 # AccessToken
 
