@@ -24,6 +24,14 @@ from .credits import (
     CreditsResourceWithStreamingResponse,
     AsyncCreditsResourceWithStreamingResponse,
 )
+from .concurrency import (
+    ConcurrencyResource,
+    AsyncConcurrencyResource,
+    ConcurrencyResourceWithRawResponse,
+    AsyncConcurrencyResourceWithRawResponse,
+    ConcurrencyResourceWithStreamingResponse,
+    AsyncConcurrencyResourceWithStreamingResponse,
+)
 
 __all__ = [
     "AgentsResource",
@@ -38,6 +46,12 @@ __all__ = [
     "AsyncCreditsResourceWithRawResponse",
     "CreditsResourceWithStreamingResponse",
     "AsyncCreditsResourceWithStreamingResponse",
+    "ConcurrencyResource",
+    "AsyncConcurrencyResource",
+    "ConcurrencyResourceWithRawResponse",
+    "AsyncConcurrencyResourceWithRawResponse",
+    "ConcurrencyResourceWithStreamingResponse",
+    "AsyncConcurrencyResourceWithStreamingResponse",
     "UsageResource",
     "AsyncUsageResource",
     "UsageResourceWithRawResponse",

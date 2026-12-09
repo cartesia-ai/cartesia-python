@@ -80,6 +80,22 @@ from .knowledge_base import (
     KnowledgeBaseResourceWithStreamingResponse,
     AsyncKnowledgeBaseResourceWithStreamingResponse,
 )
+from .managed_webhooks import (
+    ManagedWebhooksResource,
+    AsyncManagedWebhooksResource,
+    ManagedWebhooksResourceWithRawResponse,
+    AsyncManagedWebhooksResourceWithRawResponse,
+    ManagedWebhooksResourceWithStreamingResponse,
+    AsyncManagedWebhooksResourceWithStreamingResponse,
+)
+from .traffic_allocations import (
+    TrafficAllocationsResource,
+    AsyncTrafficAllocationsResource,
+    TrafficAllocationsResourceWithRawResponse,
+    AsyncTrafficAllocationsResourceWithRawResponse,
+    TrafficAllocationsResourceWithStreamingResponse,
+    AsyncTrafficAllocationsResourceWithStreamingResponse,
+)
 
 __all__ = [
     "ModelsResource",
@@ -94,12 +110,24 @@ __all__ = [
     "AsyncToolsResourceWithRawResponse",
     "ToolsResourceWithStreamingResponse",
     "AsyncToolsResourceWithStreamingResponse",
+    "ManagedWebhooksResource",
+    "AsyncManagedWebhooksResource",
+    "ManagedWebhooksResourceWithRawResponse",
+    "AsyncManagedWebhooksResourceWithRawResponse",
+    "ManagedWebhooksResourceWithStreamingResponse",
+    "AsyncManagedWebhooksResourceWithStreamingResponse",
     "VersionsResource",
     "AsyncVersionsResource",
     "VersionsResourceWithRawResponse",
     "AsyncVersionsResourceWithRawResponse",
     "VersionsResourceWithStreamingResponse",
     "AsyncVersionsResourceWithStreamingResponse",
+    "TrafficAllocationsResource",
+    "AsyncTrafficAllocationsResource",
+    "TrafficAllocationsResourceWithRawResponse",
+    "AsyncTrafficAllocationsResourceWithRawResponse",
+    "TrafficAllocationsResourceWithStreamingResponse",
+    "AsyncTrafficAllocationsResourceWithStreamingResponse",
     "CallsResource",
     "AsyncCallsResource",
     "CallsResourceWithRawResponse",

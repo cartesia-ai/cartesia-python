@@ -20,6 +20,14 @@ from .credits import (
 )
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
+from .concurrency import (
+    ConcurrencyResource,
+    AsyncConcurrencyResource,
+    ConcurrencyResourceWithRawResponse,
+    AsyncConcurrencyResourceWithRawResponse,
+    ConcurrencyResourceWithStreamingResponse,
+    AsyncConcurrencyResourceWithStreamingResponse,
+)
 
 __all__ = ["UsageResource", "AsyncUsageResource"]
 
@@ -32,6 +40,10 @@ class UsageResource(SyncAPIResource):
     @cached_property
     def credits(self) -> CreditsResource:
         return CreditsResource(self._client)
+
+    @cached_property
+    def concurrency(self) -> ConcurrencyResource:
+        return ConcurrencyResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> UsageResourceWithRawResponse:
@@ -61,6 +73,10 @@ class AsyncUsageResource(AsyncAPIResource):
     @cached_property
     def credits(self) -> AsyncCreditsResource:
         return AsyncCreditsResource(self._client)
+
+    @cached_property
+    def concurrency(self) -> AsyncConcurrencyResource:
+        return AsyncConcurrencyResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncUsageResourceWithRawResponse:
@@ -94,6 +110,10 @@ class UsageResourceWithRawResponse:
     def credits(self) -> CreditsResourceWithRawResponse:
         return CreditsResourceWithRawResponse(self._usage.credits)
 
+    @cached_property
+    def concurrency(self) -> ConcurrencyResourceWithRawResponse:
+        return ConcurrencyResourceWithRawResponse(self._usage.concurrency)
+
 
 class AsyncUsageResourceWithRawResponse:
     def __init__(self, usage: AsyncUsageResource) -> None:
@@ -106,6 +126,10 @@ class AsyncUsageResourceWithRawResponse:
     @cached_property
     def credits(self) -> AsyncCreditsResourceWithRawResponse:
         return AsyncCreditsResourceWithRawResponse(self._usage.credits)
+
+    @cached_property
+    def concurrency(self) -> AsyncConcurrencyResourceWithRawResponse:
+        return AsyncConcurrencyResourceWithRawResponse(self._usage.concurrency)
 
 
 class UsageResourceWithStreamingResponse:
@@ -120,6 +144,10 @@ class UsageResourceWithStreamingResponse:
     def credits(self) -> CreditsResourceWithStreamingResponse:
         return CreditsResourceWithStreamingResponse(self._usage.credits)
 
+    @cached_property
+    def concurrency(self) -> ConcurrencyResourceWithStreamingResponse:
+        return ConcurrencyResourceWithStreamingResponse(self._usage.concurrency)
+
 
 class AsyncUsageResourceWithStreamingResponse:
     def __init__(self, usage: AsyncUsageResource) -> None:
@@ -132,3 +160,7 @@ class AsyncUsageResourceWithStreamingResponse:
     @cached_property
     def credits(self) -> AsyncCreditsResourceWithStreamingResponse:
         return AsyncCreditsResourceWithStreamingResponse(self._usage.credits)
+
+    @cached_property
+    def concurrency(self) -> AsyncConcurrencyResourceWithStreamingResponse:
+        return AsyncConcurrencyResourceWithStreamingResponse(self._usage.concurrency)
