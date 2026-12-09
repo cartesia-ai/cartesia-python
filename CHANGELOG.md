@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.4.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.1...v5.4.0) (2026-12-09)
+
+
+### Features
+
+* add balance, concurrency, webhook, traffic allocation, and whoami operations ([#134](https://github.com/cartesia-ai/cartesia-python/issues/134)) ([26c13f2](https://github.com/cartesia-ai/cartesia-python/commit/26c13f2b77001fb3130673adabbc168caf7a55d5))
+
 ## [5.3.1](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.0...v5.3.1) (2026-12-09)
 
 
