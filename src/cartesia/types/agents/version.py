@@ -512,6 +512,14 @@ class Config(BaseModel):
     `allow`.
     """
 
+    initiation_webhook_id: Optional[str] = None
+    """
+    ID of the pre-call initiation webhook, called for dynamic variables before each
+    inbound phone call and before outbound calls that supply none. It must be
+    created with POST /v1/agents/webhooks; a legacy webhook is refused with
+    webhook_legacy_unsupported.
+    """
+
     instructions: str
     """Instructions that define the agent's behavior.
 
