@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.5.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.4.0...v5.5.0) (2026-12-10)
+
+
+### Features
+
+* **agents:** add initiation_webhook_id to managed agent config ([#136](https://github.com/cartesia-ai/cartesia-python/issues/136)) ([15b70b8](https://github.com/cartesia-ai/cartesia-python/commit/15b70b8042e98ad5e31c4e3b669d86c8afe09edf))
+
 ## [5.4.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.1...v5.4.0) (2026-12-09)
 
 
