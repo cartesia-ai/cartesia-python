@@ -21,7 +21,7 @@ from pydantic import BaseModel
 from .._types import Omit, Query, Headers, omit
 from .._utils import maybe_transform, async_maybe_transform
 from .._models import construct_type_unchecked
-from .._exceptions import CartesiaError
+from .._exceptions import CartesiaError, WebSocketConnectionClosedError
 from .._base_client import _merge_mappings
 from ..types.model_speed import ModelSpeed
 from ..types.supported_language import SupportedLanguage
@@ -41,6 +41,17 @@ if TYPE_CHECKING:
     from .._client import Cartesia, AsyncCartesia
 
 
+class _ListenerStopped:
+    """Put on every open context queue when the async background listener exits.
+
+    `error` is the exception that stopped the listener, or `None` if the
+    connection was closed cleanly.
+    """
+
+    def __init__(self, error: Optional[BaseException]) -> None:
+        self.error = error
+
+
 class AsyncTTSResourceConnection:
     """Represents a live WebSocket connection to the TTS API"""
 
@@ -51,7 +62,7 @@ class AsyncTTSResourceConnection:
     ) -> None:
         self._connection = connection
         self._manager = manager
-        self._context_queues: dict[str, asyncio.Queue[WebsocketResponse]] = {}
+        self._context_queues: dict[str, asyncio.Queue[Union[WebsocketResponse, _ListenerStopped]]] = {}
         self._processing_task: Optional[asyncio.Task[None]] = None
         self._closing = False
         self._logger = logging.getLogger(__name__)
@@ -126,8 +137,9 @@ class AsyncTTSResourceConnection:
             self._processing_task = _asyncio.create_task(self._process_responses())
 
     async def _process_responses(self) -> None:
-        from websockets.exceptions import ConnectionClosed
+        from websockets.exceptions import ConnectionClosed, ConnectionClosedOK
 
+        error: Optional[BaseException] = None
         try:
             while True:
                 raw = await self._connection.recv(decode=False)
@@ -136,11 +148,27 @@ class AsyncTTSResourceConnection:
                 event_ctx = event.context_id if hasattr(event, "context_id") else None
                 if event_ctx is not None and event_ctx in self._context_queues:
                     await self._context_queues[event_ctx].put(event)
+                elif event_ctx is None and event.type == "error":
+                    # A connection-level error (no context_id) applies to every open context.
+                    self._logger.debug("Received error without context_id, delivering to all open contexts")
+                    for context_queue in list(self._context_queues.values()):
+                        context_queue.put_nowait(event)
                 else:
                     self._logger.debug("Received event for unregistered context %s", event_ctx)
-        except ConnectionClosed:
+        except ConnectionClosedOK:
             if not self._closing:
                 self._logger.warning("WebSocket connection closed unexpectedly")
+        except ConnectionClosed as exc:
+            if not self._closing:
+                self._logger.warning("WebSocket connection closed unexpectedly")
+                error = exc
+        except Exception as exc:
+            self._logger.warning("WebSocket listener stopped due to an error: %r", exc)
+            error = exc
+        finally:
+            # Wake up every waiting receive() so it doesn't block forever on its queue.
+            for context_queue in list(self._context_queues.values()):
+                context_queue.put_nowait(_ListenerStopped(error))
 
     async def _ensure_connected(self) -> None:
         import asyncio as _asyncio
@@ -785,12 +813,14 @@ class WebSocketContext:
                         return
                 elif event_ctx is not None and event_ctx in self._connection._context_queues:
                     self._connection._context_queues[event_ctx].put(event)
-                elif not hasattr(event, "context_id") and event.type in ("done", "error"):
-                    # Global events without context_id
+                elif event_ctx is None and event.type in ("done", "error"):
+                    # Connection-level events without context_id apply to every open context.
+                    for other_ctx, other_queue in self._connection._context_queues.items():
+                        if other_ctx != self._context_id:
+                            other_queue.put(event)
                     yield event
-                    if event.type in ("done", "error"):
-                        done = True
-                        return
+                    done = True
+                    return
                 else:
                     # Unregistered context — yield for backwards compat
                     yield event
@@ -1011,6 +1041,18 @@ class AsyncWebSocketContext:
                     # queue is always cleaned up on timeout.
                     done = True
                     raise
+
+                if isinstance(event, _ListenerStopped):
+                    # The connection closed (or the listener failed) before this
+                    # context finished. Match the sync client: a clean close ends
+                    # iteration, anything else raises.
+                    done = True
+                    if event.error is not None:
+                        raise WebSocketConnectionClosedError(
+                            f"WebSocket connection closed before context {self._context_id} finished: {event.error!r}",
+                            unsent_messages=[],
+                        ) from event.error
+                    return
 
                 yield event
                 if event.type in ("done", "error"):
