@@ -197,7 +197,11 @@ class AsyncTTSResourceConnection:
             language: Default language for push().
             add_timestamps: Default add_timestamps for push().
             add_phoneme_timestamps: Default add_phoneme_timestamps for push().
-            generation_config: Default generation_config for push().
+            generation_config: Default generation_config for push(). The server only
+                applies generation_config (e.g. speed, emotion) from the first message of
+                a context and ignores it on later messages. To change speed or emotion
+                mid-context, use inline tags in the transcript, e.g.
+                `<speed ratio="1.5"/>` or `<emotion value="angry"/>`.
             max_buffer_delay_ms: Default generation_config for push().
             pronunciation_dict_id: Default generation_config for push().
             use_normalized_timestamps: Default generation_config for push().
@@ -432,7 +436,11 @@ class TTSResourceConnection:
             language: Default language for push().
             add_timestamps: Default add_timestamps for push().
             add_phoneme_timestamps: Default add_phoneme_timestamps for push().
-            generation_config: Default generation_config for push().
+            generation_config: Default generation_config for push(). The server only
+                applies generation_config (e.g. speed, emotion) from the first message of
+                a context and ignores it on later messages. To change speed or emotion
+                mid-context, use inline tags in the transcript, e.g.
+                `<speed ratio="1.5"/>` or `<emotion value="angry"/>`.
             max_buffer_delay_ms: Default generation_config for push().
             pronunciation_dict_id: Default generation_config for push().
             use_normalized_timestamps: Default generation_config for push().
@@ -613,7 +621,13 @@ class WebSocketContext:
         generation_config: Union[GenerationConfigParam, None, Omit] = omit,
         **kwargs: Any,
     ) -> None:
-        """Send a generation request with automatic context_id management."""
+        """Send a generation request with automatic context_id management.
+
+        Note: `generation_config` only takes effect on the first message of a
+        context; the server ignores it on later messages. To change speed or
+        emotion mid-context, use inline tags in the transcript, e.g.
+        `<speed ratio="1.5"/>` or `<emotion value="angry"/>`.
+        """
         if self._completed:
             raise ValueError("Cannot send to completed context. Call no_more_inputs() only once per context.")
 
@@ -703,7 +717,13 @@ class WebSocketContext:
         voice: Union[VoiceSpecifierParam, Omit] = omit,
         **kwargs: Any,
     ) -> None:
-        """Send a generation request with continue_=True using context defaults."""
+        """Send a generation request with continue_=True using context defaults.
+
+        Extra keyword arguments are passed to `send()`. Note that
+        `generation_config` only takes effect on the first message of a context;
+        use inline tags such as `<speed ratio="1.5"/>` or `<emotion value="angry"/>`
+        in the transcript to change speed or emotion mid-context.
+        """
 
         if not isinstance(voice, Omit):
             pass
@@ -857,7 +877,13 @@ class AsyncWebSocketContext:
         generation_config: Union[GenerationConfigParam, None, Omit] = omit,
         **kwargs: Any,
     ) -> None:
-        """Send a generation request with automatic context_id management."""
+        """Send a generation request with automatic context_id management.
+
+        Note: `generation_config` only takes effect on the first message of a
+        context; the server ignores it on later messages. To change speed or
+        emotion mid-context, use inline tags in the transcript, e.g.
+        `<speed ratio="1.5"/>` or `<emotion value="angry"/>`.
+        """
         if self._completed:
             raise ValueError("Cannot send to completed context. Call no_more_inputs() only once per context.")
 
@@ -948,7 +974,13 @@ class AsyncWebSocketContext:
         voice: Union[VoiceSpecifierParam, Omit] = omit,
         **kwargs: Any,
     ) -> None:
-        """Send a generation request with continue_=True using context defaults."""
+        """Send a generation request with continue_=True using context defaults.
+
+        Extra keyword arguments are passed to `send()`. Note that
+        `generation_config` only takes effect on the first message of a context;
+        use inline tags such as `<speed ratio="1.5"/>` or `<emotion value="angry"/>`
+        in the transcript to change speed or emotion mid-context.
+        """
 
         if not isinstance(voice, Omit):
             pass

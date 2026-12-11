@@ -239,7 +239,13 @@ async def tts_websocket_flushing_async(client: AsyncCartesia) -> None:
 
 
 async def tts_websocket_emotion_async(client: AsyncCartesia) -> None:
-    """Async emotion changing example."""
+    """Async example: change emotion mid-stream using an inline emotion tag.
+
+    `generation_config` only sets the starting emotion, and only on a context's
+    first message; the server ignores it on later messages. To change emotion
+    mid-context, put an `<emotion value="..."/>` tag in the transcript (or open
+    a new context).
+    """
 
     async with client.tts.websocket_connect() as ws:
         ctx = ws.context(
@@ -253,7 +259,7 @@ async def tts_websocket_emotion_async(client: AsyncCartesia) -> None:
         await ctx.push("Well maybe if you just ")
 
         print("Sending angry text...")
-        await ctx.push("loosen up a little!", generation_config={"emotion": "angry"})
+        await ctx.push('<emotion value="angry"/> loosen up a little!')
 
         await ctx.no_more_inputs()
 
@@ -273,7 +279,13 @@ async def tts_websocket_emotion_async(client: AsyncCartesia) -> None:
 
 
 async def tts_websocket_speed_async(client: AsyncCartesia) -> None:
-    """Async speed changing example."""
+    """Async example: change speed mid-stream using an inline speed tag.
+
+    `generation_config` only sets the starting speed, and only on a context's
+    first message; the server ignores it on later messages. To change speed
+    mid-context, put a `<speed ratio="..."/>` tag in the transcript (or open
+    a new context).
+    """
 
     async with client.tts.websocket_connect() as ws:
         ctx = ws.context(
@@ -287,7 +299,7 @@ async def tts_websocket_speed_async(client: AsyncCartesia) -> None:
         await ctx.push("I am speaking at a normal pace. ")
 
         print("Sending fast speed text...")
-        await ctx.push("But now I am speaking much faster!", generation_config={"speed": 1.5})
+        await ctx.push('<speed ratio="1.5"/> But now I am speaking much faster!')
 
         await ctx.no_more_inputs()
 

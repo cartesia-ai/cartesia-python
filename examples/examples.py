@@ -326,7 +326,13 @@ def tts_websocket_flushing(client: Cartesia) -> None:
 
 
 def tts_websocket_emotion(client: Cartesia) -> None:
-    """Demonstrates changing emotion mid-stream using generation_config."""
+    """Demonstrates changing emotion mid-stream using an inline emotion tag.
+
+    `generation_config` only sets the starting emotion, and only on a context's
+    first message; the server ignores it on later messages. To change emotion
+    mid-context, put an `<emotion value="..."/>` tag in the transcript (or open
+    a new context).
+    """
     with client.tts.websocket_connect() as ws:
         ctx = ws.context(
             model_id="sonic-latest",
@@ -339,7 +345,7 @@ def tts_websocket_emotion(client: Cartesia) -> None:
         ctx.push("Well maybe if you just ")
 
         print("Sending angry text...")
-        ctx.push("loosen up a little!", generation_config={"emotion": "angry"})
+        ctx.push('<emotion value="angry"/> loosen up a little!')
 
         ctx.no_more_inputs()
 
@@ -359,7 +365,13 @@ def tts_websocket_emotion(client: Cartesia) -> None:
 
 
 def tts_websocket_speed(client: Cartesia) -> None:
-    """Demonstrates changing speed mid-stream using generation_config."""
+    """Demonstrates changing speed mid-stream using an inline speed tag.
+
+    `generation_config` only sets the starting speed, and only on a context's
+    first message; the server ignores it on later messages. To change speed
+    mid-context, put a `<speed ratio="..."/>` tag in the transcript (or open
+    a new context).
+    """
 
     with client.tts.websocket_connect() as ws:
         ctx = ws.context(
@@ -373,7 +385,7 @@ def tts_websocket_speed(client: Cartesia) -> None:
         ctx.push("I am speaking at a normal pace. ")
 
         print("Sending fast speed text...")
-        ctx.push("But now I am speaking much faster!", generation_config={"speed": 1.5})
+        ctx.push('<speed ratio="1.5"/> But now I am speaking much faster!')
 
         ctx.no_more_inputs()
 
