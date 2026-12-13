@@ -1,5 +1,5 @@
 """
-Async Examples for Cartesia Python SDK v4.x
+Async Examples for Cartesia Python SDK v3.x
 
 Run an example:
     uv sync && CARTESIA_API_KEY=... uv run examples/async_examples.py <functionName>
@@ -389,9 +389,7 @@ async def tts_async_concurrent_contexts(client: AsyncCartesia) -> None:
         # Create 3 contexts
         contexts: list[AsyncWebSocketContext] = []
         for i in range(3):
-            ctx = connection.context(
-                model_id="sonic-3.6", voice=voice_id, output_format=output_format
-            )
+            ctx = connection.context(model_id="sonic-3.6", voice=voice_id, output_format=output_format)
             contexts.append(ctx)
             print(f"Created context {i}: {ctx._context_id}")
 

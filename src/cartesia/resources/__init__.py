@@ -22,6 +22,14 @@ from .tts import (
     TTSResourceWithStreamingResponse,
     AsyncTTSResourceWithStreamingResponse,
 )
+from .usage import (
+    UsageResource,
+    AsyncUsageResource,
+    UsageResourceWithRawResponse,
+    AsyncUsageResourceWithRawResponse,
+    UsageResourceWithStreamingResponse,
+    AsyncUsageResourceWithStreamingResponse,
+)
 from .agents import (
     AgentsResource,
     AsyncAgentsResource,
@@ -29,6 +37,14 @@ from .agents import (
     AsyncAgentsResourceWithRawResponse,
     AgentsResourceWithStreamingResponse,
     AsyncAgentsResourceWithStreamingResponse,
+)
+from .models import (
+    ModelsResource,
+    AsyncModelsResource,
+    ModelsResourceWithRawResponse,
+    AsyncModelsResourceWithRawResponse,
+    ModelsResourceWithStreamingResponse,
+    AsyncModelsResourceWithStreamingResponse,
 )
 from .voices import (
     VoicesResource,
@@ -38,6 +54,22 @@ from .voices import (
     VoicesResourceWithStreamingResponse,
     AsyncVoicesResourceWithStreamingResponse,
 )
+from .whoami import (
+    WhoamiResource,
+    AsyncWhoamiResource,
+    WhoamiResourceWithRawResponse,
+    AsyncWhoamiResourceWithRawResponse,
+    WhoamiResourceWithStreamingResponse,
+    AsyncWhoamiResourceWithStreamingResponse,
+)
+from .balance import (
+    BalanceResource,
+    AsyncBalanceResource,
+    BalanceResourceWithRawResponse,
+    AsyncBalanceResourceWithRawResponse,
+    BalanceResourceWithStreamingResponse,
+    AsyncBalanceResourceWithStreamingResponse,
+)
 from .datasets import (
     DatasetsResource,
     AsyncDatasetsResource,
@@ -45,6 +77,14 @@ from .datasets import (
     AsyncDatasetsResourceWithRawResponse,
     DatasetsResourceWithStreamingResponse,
     AsyncDatasetsResourceWithStreamingResponse,
+)
+from .watermark import (
+    WatermarkResource,
+    AsyncWatermarkResource,
+    WatermarkResourceWithRawResponse,
+    AsyncWatermarkResourceWithRawResponse,
+    WatermarkResourceWithStreamingResponse,
+    AsyncWatermarkResourceWithStreamingResponse,
 )
 from .fine_tunes import (
     FineTunesResource,
@@ -54,6 +94,14 @@ from .fine_tunes import (
     FineTunesResourceWithStreamingResponse,
     AsyncFineTunesResourceWithStreamingResponse,
 )
+from .concurrency import (
+    ConcurrencyResource,
+    AsyncConcurrencyResource,
+    ConcurrencyResourceWithRawResponse,
+    AsyncConcurrencyResourceWithRawResponse,
+    ConcurrencyResourceWithStreamingResponse,
+    AsyncConcurrencyResourceWithStreamingResponse,
+)
 from .access_token import (
     AccessTokenResource,
     AsyncAccessTokenResource,
@@ -61,14 +109,6 @@ from .access_token import (
     AsyncAccessTokenResourceWithRawResponse,
     AccessTokenResourceWithStreamingResponse,
     AsyncAccessTokenResourceWithStreamingResponse,
-)
-from .voice_changer import (
-    VoiceChangerResource,
-    AsyncVoiceChangerResource,
-    VoiceChangerResourceWithRawResponse,
-    AsyncVoiceChangerResourceWithRawResponse,
-    VoiceChangerResourceWithStreamingResponse,
-    AsyncVoiceChangerResourceWithStreamingResponse,
 )
 from .pronunciation_dicts import (
     PronunciationDictsResource,
@@ -86,6 +126,30 @@ __all__ = [
     "AsyncAgentsResourceWithRawResponse",
     "AgentsResourceWithStreamingResponse",
     "AsyncAgentsResourceWithStreamingResponse",
+    "BalanceResource",
+    "AsyncBalanceResource",
+    "BalanceResourceWithRawResponse",
+    "AsyncBalanceResourceWithRawResponse",
+    "BalanceResourceWithStreamingResponse",
+    "AsyncBalanceResourceWithStreamingResponse",
+    "ConcurrencyResource",
+    "AsyncConcurrencyResource",
+    "ConcurrencyResourceWithRawResponse",
+    "AsyncConcurrencyResourceWithRawResponse",
+    "ConcurrencyResourceWithStreamingResponse",
+    "AsyncConcurrencyResourceWithStreamingResponse",
+    "UsageResource",
+    "AsyncUsageResource",
+    "UsageResourceWithRawResponse",
+    "AsyncUsageResourceWithRawResponse",
+    "UsageResourceWithStreamingResponse",
+    "AsyncUsageResourceWithStreamingResponse",
+    "WhoamiResource",
+    "AsyncWhoamiResource",
+    "WhoamiResourceWithRawResponse",
+    "AsyncWhoamiResourceWithRawResponse",
+    "WhoamiResourceWithStreamingResponse",
+    "AsyncWhoamiResourceWithStreamingResponse",
     "AccessTokenResource",
     "AsyncAccessTokenResource",
     "AccessTokenResourceWithRawResponse",
@@ -104,6 +168,12 @@ __all__ = [
     "AsyncFineTunesResourceWithRawResponse",
     "FineTunesResourceWithStreamingResponse",
     "AsyncFineTunesResourceWithStreamingResponse",
+    "ModelsResource",
+    "AsyncModelsResource",
+    "ModelsResourceWithRawResponse",
+    "AsyncModelsResourceWithRawResponse",
+    "ModelsResourceWithStreamingResponse",
+    "AsyncModelsResourceWithStreamingResponse",
     "PronunciationDictsResource",
     "AsyncPronunciationDictsResource",
     "PronunciationDictsResourceWithRawResponse",
@@ -128,12 +198,12 @@ __all__ = [
     "AsyncTTSResourceWithRawResponse",
     "TTSResourceWithStreamingResponse",
     "AsyncTTSResourceWithStreamingResponse",
-    "VoiceChangerResource",
-    "AsyncVoiceChangerResource",
-    "VoiceChangerResourceWithRawResponse",
-    "AsyncVoiceChangerResourceWithRawResponse",
-    "VoiceChangerResourceWithStreamingResponse",
-    "AsyncVoiceChangerResourceWithStreamingResponse",
+    "WatermarkResource",
+    "AsyncWatermarkResource",
+    "WatermarkResourceWithRawResponse",
+    "AsyncWatermarkResourceWithRawResponse",
+    "WatermarkResourceWithStreamingResponse",
+    "AsyncWatermarkResourceWithStreamingResponse",
     "VoicesResource",
     "AsyncVoicesResource",
     "VoicesResourceWithRawResponse",

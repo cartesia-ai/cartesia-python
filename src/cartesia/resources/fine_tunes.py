@@ -7,7 +7,6 @@ from typing import Optional
 import httpx
 
 from ..types import (
-    VoiceAccent,
     FineTuneBaseModel,
     fine_tune_list_params,
     fine_tune_create_params,
@@ -27,7 +26,7 @@ from ..pagination import SyncCursorIDPage, AsyncCursorIDPage
 from ..types.voice import Voice
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.fine_tune import FineTune
-from ..types.voice_accent import VoiceAccent
+from ..types.voice_accent_param import VoiceAccentParam
 from ..types.fine_tune_base_model import FineTuneBaseModel
 
 __all__ = ["FineTunesResource", "AsyncFineTunesResource"]
@@ -61,7 +60,7 @@ class FineTunesResource(SyncAPIResource):
         language: str,
         model_id: FineTuneBaseModel,
         name: str,
-        accent: Optional[VoiceAccent] | Omit = omit,
+        accent: Optional[VoiceAccentParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -86,7 +85,8 @@ class FineTunesResource(SyncAPIResource):
           name: Name for the new fine-tune
 
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           extra_headers: Send extra headers
 
@@ -328,7 +328,7 @@ class AsyncFineTunesResource(AsyncAPIResource):
         language: str,
         model_id: FineTuneBaseModel,
         name: str,
-        accent: Optional[VoiceAccent] | Omit = omit,
+        accent: Optional[VoiceAccentParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -353,7 +353,8 @@ class AsyncFineTunesResource(AsyncAPIResource):
           name: Name for the new fine-tune
 
           accent: Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
-              Display names are rejected on this API version.
+              Display names are rejected on this API version. The SDK lists the accents it was
+              generated with; newer ids from GET /accents are accepted too.
 
           extra_headers: Send extra headers
 

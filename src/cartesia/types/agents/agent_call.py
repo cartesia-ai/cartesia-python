@@ -43,6 +43,12 @@ class AgentCall(BaseModel):
     error_message: Optional[str] = None
     """The error message, if any, associated with the call."""
 
+    metadata: Optional[object] = None
+    """The metadata the call was started with, when the session was created with one.
+
+    The key is omitted when the call stored no metadata.
+    """
+
     start_time: Optional[datetime] = None
     """The start time of the agent call."""
 

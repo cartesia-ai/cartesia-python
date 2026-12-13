@@ -51,6 +51,13 @@ class Voice(BaseModel):
     name: str
     """The display name of the voice. Does not include the tagline."""
 
+    status: Literal["active", "archived"]
+    """Status of the voice.
+
+    Only active voices are returned in [List Voices](/api-reference/voices/list) by
+    default unless `include_archived=true`.
+    """
+
     tagline: str
     """A short descriptor for the voice (at most 32 characters).
 
@@ -67,7 +74,8 @@ class Voice(BaseModel):
     accent: Optional[VoiceAccent] = None
     """Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
 
-    Display names are rejected on this API version.
+    Display names are rejected on this API version. The SDK lists the accents it was
+    generated with; newer ids from GET /accents are accepted too.
     """
 
     country: Optional[str] = None

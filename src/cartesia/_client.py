@@ -49,21 +49,31 @@ if TYPE_CHECKING:
     from .resources import (
         stt,
         tts,
+        usage,
         agents,
+        models,
         voices,
+        whoami,
+        balance,
         datasets,
+        watermark,
         fine_tunes,
+        concurrency,
         access_token,
-        voice_changer,
         pronunciation_dicts,
     )
     from .resources.tts import TTSResource, AsyncTTSResource
+    from .resources.models import ModelsResource, AsyncModelsResource
     from .resources.voices import VoicesResource, AsyncVoicesResource
+    from .resources.whoami import WhoamiResource, AsyncWhoamiResource
+    from .resources.balance import BalanceResource, AsyncBalanceResource
     from .resources.stt.stt import STTResource, AsyncSTTResource
+    from .resources.watermark import WatermarkResource, AsyncWatermarkResource
     from .resources.fine_tunes import FineTunesResource, AsyncFineTunesResource
+    from .resources.concurrency import ConcurrencyResource, AsyncConcurrencyResource
+    from .resources.usage.usage import UsageResource, AsyncUsageResource
     from .resources.access_token import AccessTokenResource, AsyncAccessTokenResource
     from .resources.agents.agents import AgentsResource, AsyncAgentsResource
-    from .resources.voice_changer import VoiceChangerResource, AsyncVoiceChangerResource
     from .resources.datasets.datasets import DatasetsResource, AsyncDatasetsResource
     from .resources.pronunciation_dicts import PronunciationDictsResource, AsyncPronunciationDictsResource
 
@@ -82,6 +92,7 @@ __all__ = [
 class Cartesia(SyncAPIClient):
     # client options
     api_key: str | None
+    admin_api_key: str | None
     token: str | None
 
     websocket_base_url: str | httpx.URL | None
@@ -96,6 +107,7 @@ class Cartesia(SyncAPIClient):
         self,
         *,
         api_key: str | None = None,
+        admin_api_key: str | None = None,
         token: str | None = None,
         base_url: str | httpx.URL | None = None,
         websocket_base_url: str | httpx.URL | None = None,
@@ -119,6 +131,8 @@ class Cartesia(SyncAPIClient):
     ) -> None:
         """Construct a new synchronous Cartesia client instance."""
         self.api_key = api_key
+
+        self.admin_api_key = admin_api_key
 
         self.token = token
 
@@ -156,6 +170,30 @@ class Cartesia(SyncAPIClient):
         return AgentsResource(self)
 
     @cached_property
+    def balance(self) -> BalanceResource:
+        from .resources.balance import BalanceResource
+
+        return BalanceResource(self)
+
+    @cached_property
+    def concurrency(self) -> ConcurrencyResource:
+        from .resources.concurrency import ConcurrencyResource
+
+        return ConcurrencyResource(self)
+
+    @cached_property
+    def usage(self) -> UsageResource:
+        from .resources.usage import UsageResource
+
+        return UsageResource(self)
+
+    @cached_property
+    def whoami(self) -> WhoamiResource:
+        from .resources.whoami import WhoamiResource
+
+        return WhoamiResource(self)
+
+    @cached_property
     def access_token(self) -> AccessTokenResource:
         from .resources.access_token import AccessTokenResource
 
@@ -172,6 +210,12 @@ class Cartesia(SyncAPIClient):
         from .resources.fine_tunes import FineTunesResource
 
         return FineTunesResource(self)
+
+    @cached_property
+    def models(self) -> ModelsResource:
+        from .resources.models import ModelsResource
+
+        return ModelsResource(self)
 
     @cached_property
     def pronunciation_dicts(self) -> PronunciationDictsResource:
@@ -192,10 +236,10 @@ class Cartesia(SyncAPIClient):
         return TTSResource(self)
 
     @cached_property
-    def voice_changer(self) -> VoiceChangerResource:
-        from .resources.voice_changer import VoiceChangerResource
+    def watermark(self) -> WatermarkResource:
+        from .resources.watermark import WatermarkResource
 
-        return VoiceChangerResource(self)
+        return WatermarkResource(self)
 
     @cached_property
     def voices(self) -> VoicesResource:
@@ -219,7 +263,7 @@ class Cartesia(SyncAPIClient):
     @property
     @override
     def auth_headers(self) -> dict[str, str]:
-        return {**self._token_auth, **self._api_key_auth}
+        return {**self._token_auth, **self._api_key_auth, **self._admin_api_key_auth}
 
     @property
     def _token_auth(self) -> dict[str, str]:
@@ -234,6 +278,13 @@ class Cartesia(SyncAPIClient):
         if api_key is None:
             return {}
         return {"Authorization": f"Bearer {api_key}"}
+
+    @property
+    def _admin_api_key_auth(self) -> dict[str, str]:
+        admin_api_key = self.admin_api_key
+        if admin_api_key is None:
+            return {}
+        return {"Authorization": f"Bearer {admin_api_key}"}
 
     @property
     @override
@@ -251,13 +302,14 @@ class Cartesia(SyncAPIClient):
             return
 
         raise TypeError(
-            '"Could not resolve authentication method. Expected either token or api_key to be set. Or for one of the `Authorization` or `Authorization` headers to be explicitly omitted"'
+            '"Could not resolve authentication method. Expected one of token, api_key or admin_api_key to be set. Or for one of the `Authorization`, `Authorization` or `Authorization` headers to be explicitly omitted"'
         )
 
     def copy(
         self,
         *,
         api_key: str | None = None,
+        admin_api_key: str | None = None,
         token: str | None = None,
         websocket_base_url: str | httpx.URL | None = None,
         base_url: str | httpx.URL | None = None,
@@ -294,6 +346,7 @@ class Cartesia(SyncAPIClient):
         http_client = http_client or self._client
         return self.__class__(
             api_key=api_key or self.api_key,
+            admin_api_key=admin_api_key or self.admin_api_key,
             token=token or self.token,
             websocket_base_url=websocket_base_url or self.websocket_base_url,
             base_url=base_url or self.base_url,
@@ -365,6 +418,7 @@ class Cartesia(SyncAPIClient):
 class AsyncCartesia(AsyncAPIClient):
     # client options
     api_key: str | None
+    admin_api_key: str | None
     token: str | None
 
     websocket_base_url: str | httpx.URL | None
@@ -379,6 +433,7 @@ class AsyncCartesia(AsyncAPIClient):
         self,
         *,
         api_key: str | None = None,
+        admin_api_key: str | None = None,
         token: str | None = None,
         base_url: str | httpx.URL | None = None,
         websocket_base_url: str | httpx.URL | None = None,
@@ -402,6 +457,8 @@ class AsyncCartesia(AsyncAPIClient):
     ) -> None:
         """Construct a new async AsyncCartesia client instance."""
         self.api_key = api_key
+
+        self.admin_api_key = admin_api_key
 
         self.token = token
 
@@ -439,6 +496,30 @@ class AsyncCartesia(AsyncAPIClient):
         return AsyncAgentsResource(self)
 
     @cached_property
+    def balance(self) -> AsyncBalanceResource:
+        from .resources.balance import AsyncBalanceResource
+
+        return AsyncBalanceResource(self)
+
+    @cached_property
+    def concurrency(self) -> AsyncConcurrencyResource:
+        from .resources.concurrency import AsyncConcurrencyResource
+
+        return AsyncConcurrencyResource(self)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResource:
+        from .resources.usage import AsyncUsageResource
+
+        return AsyncUsageResource(self)
+
+    @cached_property
+    def whoami(self) -> AsyncWhoamiResource:
+        from .resources.whoami import AsyncWhoamiResource
+
+        return AsyncWhoamiResource(self)
+
+    @cached_property
     def access_token(self) -> AsyncAccessTokenResource:
         from .resources.access_token import AsyncAccessTokenResource
 
@@ -455,6 +536,12 @@ class AsyncCartesia(AsyncAPIClient):
         from .resources.fine_tunes import AsyncFineTunesResource
 
         return AsyncFineTunesResource(self)
+
+    @cached_property
+    def models(self) -> AsyncModelsResource:
+        from .resources.models import AsyncModelsResource
+
+        return AsyncModelsResource(self)
 
     @cached_property
     def pronunciation_dicts(self) -> AsyncPronunciationDictsResource:
@@ -475,10 +562,10 @@ class AsyncCartesia(AsyncAPIClient):
         return AsyncTTSResource(self)
 
     @cached_property
-    def voice_changer(self) -> AsyncVoiceChangerResource:
-        from .resources.voice_changer import AsyncVoiceChangerResource
+    def watermark(self) -> AsyncWatermarkResource:
+        from .resources.watermark import AsyncWatermarkResource
 
-        return AsyncVoiceChangerResource(self)
+        return AsyncWatermarkResource(self)
 
     @cached_property
     def voices(self) -> AsyncVoicesResource:
@@ -502,7 +589,7 @@ class AsyncCartesia(AsyncAPIClient):
     @property
     @override
     def auth_headers(self) -> dict[str, str]:
-        return {**self._token_auth, **self._api_key_auth}
+        return {**self._token_auth, **self._api_key_auth, **self._admin_api_key_auth}
 
     @property
     def _token_auth(self) -> dict[str, str]:
@@ -517,6 +604,13 @@ class AsyncCartesia(AsyncAPIClient):
         if api_key is None:
             return {}
         return {"Authorization": f"Bearer {api_key}"}
+
+    @property
+    def _admin_api_key_auth(self) -> dict[str, str]:
+        admin_api_key = self.admin_api_key
+        if admin_api_key is None:
+            return {}
+        return {"Authorization": f"Bearer {admin_api_key}"}
 
     @property
     @override
@@ -534,13 +628,14 @@ class AsyncCartesia(AsyncAPIClient):
             return
 
         raise TypeError(
-            '"Could not resolve authentication method. Expected either token or api_key to be set. Or for one of the `Authorization` or `Authorization` headers to be explicitly omitted"'
+            '"Could not resolve authentication method. Expected one of token, api_key or admin_api_key to be set. Or for one of the `Authorization`, `Authorization` or `Authorization` headers to be explicitly omitted"'
         )
 
     def copy(
         self,
         *,
         api_key: str | None = None,
+        admin_api_key: str | None = None,
         token: str | None = None,
         websocket_base_url: str | httpx.URL | None = None,
         base_url: str | httpx.URL | None = None,
@@ -577,6 +672,7 @@ class AsyncCartesia(AsyncAPIClient):
         http_client = http_client or self._client
         return self.__class__(
             api_key=api_key or self.api_key,
+            admin_api_key=admin_api_key or self.admin_api_key,
             token=token or self.token,
             websocket_base_url=websocket_base_url or self.websocket_base_url,
             base_url=base_url or self.base_url,
@@ -662,6 +758,30 @@ class CartesiaWithRawResponse:
         return AgentsResourceWithRawResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.BalanceResourceWithRawResponse:
+        from .resources.balance import BalanceResourceWithRawResponse
+
+        return BalanceResourceWithRawResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.ConcurrencyResourceWithRawResponse:
+        from .resources.concurrency import ConcurrencyResourceWithRawResponse
+
+        return ConcurrencyResourceWithRawResponse(self._client.concurrency)
+
+    @cached_property
+    def usage(self) -> usage.UsageResourceWithRawResponse:
+        from .resources.usage import UsageResourceWithRawResponse
+
+        return UsageResourceWithRawResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.WhoamiResourceWithRawResponse:
+        from .resources.whoami import WhoamiResourceWithRawResponse
+
+        return WhoamiResourceWithRawResponse(self._client.whoami)
+
+    @cached_property
     def access_token(self) -> access_token.AccessTokenResourceWithRawResponse:
         from .resources.access_token import AccessTokenResourceWithRawResponse
 
@@ -678,6 +798,12 @@ class CartesiaWithRawResponse:
         from .resources.fine_tunes import FineTunesResourceWithRawResponse
 
         return FineTunesResourceWithRawResponse(self._client.fine_tunes)
+
+    @cached_property
+    def models(self) -> models.ModelsResourceWithRawResponse:
+        from .resources.models import ModelsResourceWithRawResponse
+
+        return ModelsResourceWithRawResponse(self._client.models)
 
     @cached_property
     def pronunciation_dicts(self) -> pronunciation_dicts.PronunciationDictsResourceWithRawResponse:
@@ -698,10 +824,10 @@ class CartesiaWithRawResponse:
         return TTSResourceWithRawResponse(self._client.tts)
 
     @cached_property
-    def voice_changer(self) -> voice_changer.VoiceChangerResourceWithRawResponse:
-        from .resources.voice_changer import VoiceChangerResourceWithRawResponse
+    def watermark(self) -> watermark.WatermarkResourceWithRawResponse:
+        from .resources.watermark import WatermarkResourceWithRawResponse
 
-        return VoiceChangerResourceWithRawResponse(self._client.voice_changer)
+        return WatermarkResourceWithRawResponse(self._client.watermark)
 
     @cached_property
     def voices(self) -> voices.VoicesResourceWithRawResponse:
@@ -727,6 +853,30 @@ class AsyncCartesiaWithRawResponse:
         return AsyncAgentsResourceWithRawResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.AsyncBalanceResourceWithRawResponse:
+        from .resources.balance import AsyncBalanceResourceWithRawResponse
+
+        return AsyncBalanceResourceWithRawResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.AsyncConcurrencyResourceWithRawResponse:
+        from .resources.concurrency import AsyncConcurrencyResourceWithRawResponse
+
+        return AsyncConcurrencyResourceWithRawResponse(self._client.concurrency)
+
+    @cached_property
+    def usage(self) -> usage.AsyncUsageResourceWithRawResponse:
+        from .resources.usage import AsyncUsageResourceWithRawResponse
+
+        return AsyncUsageResourceWithRawResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.AsyncWhoamiResourceWithRawResponse:
+        from .resources.whoami import AsyncWhoamiResourceWithRawResponse
+
+        return AsyncWhoamiResourceWithRawResponse(self._client.whoami)
+
+    @cached_property
     def access_token(self) -> access_token.AsyncAccessTokenResourceWithRawResponse:
         from .resources.access_token import AsyncAccessTokenResourceWithRawResponse
 
@@ -743,6 +893,12 @@ class AsyncCartesiaWithRawResponse:
         from .resources.fine_tunes import AsyncFineTunesResourceWithRawResponse
 
         return AsyncFineTunesResourceWithRawResponse(self._client.fine_tunes)
+
+    @cached_property
+    def models(self) -> models.AsyncModelsResourceWithRawResponse:
+        from .resources.models import AsyncModelsResourceWithRawResponse
+
+        return AsyncModelsResourceWithRawResponse(self._client.models)
 
     @cached_property
     def pronunciation_dicts(self) -> pronunciation_dicts.AsyncPronunciationDictsResourceWithRawResponse:
@@ -763,10 +919,10 @@ class AsyncCartesiaWithRawResponse:
         return AsyncTTSResourceWithRawResponse(self._client.tts)
 
     @cached_property
-    def voice_changer(self) -> voice_changer.AsyncVoiceChangerResourceWithRawResponse:
-        from .resources.voice_changer import AsyncVoiceChangerResourceWithRawResponse
+    def watermark(self) -> watermark.AsyncWatermarkResourceWithRawResponse:
+        from .resources.watermark import AsyncWatermarkResourceWithRawResponse
 
-        return AsyncVoiceChangerResourceWithRawResponse(self._client.voice_changer)
+        return AsyncWatermarkResourceWithRawResponse(self._client.watermark)
 
     @cached_property
     def voices(self) -> voices.AsyncVoicesResourceWithRawResponse:
@@ -792,6 +948,30 @@ class CartesiaWithStreamedResponse:
         return AgentsResourceWithStreamingResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.BalanceResourceWithStreamingResponse:
+        from .resources.balance import BalanceResourceWithStreamingResponse
+
+        return BalanceResourceWithStreamingResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.ConcurrencyResourceWithStreamingResponse:
+        from .resources.concurrency import ConcurrencyResourceWithStreamingResponse
+
+        return ConcurrencyResourceWithStreamingResponse(self._client.concurrency)
+
+    @cached_property
+    def usage(self) -> usage.UsageResourceWithStreamingResponse:
+        from .resources.usage import UsageResourceWithStreamingResponse
+
+        return UsageResourceWithStreamingResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.WhoamiResourceWithStreamingResponse:
+        from .resources.whoami import WhoamiResourceWithStreamingResponse
+
+        return WhoamiResourceWithStreamingResponse(self._client.whoami)
+
+    @cached_property
     def access_token(self) -> access_token.AccessTokenResourceWithStreamingResponse:
         from .resources.access_token import AccessTokenResourceWithStreamingResponse
 
@@ -808,6 +988,12 @@ class CartesiaWithStreamedResponse:
         from .resources.fine_tunes import FineTunesResourceWithStreamingResponse
 
         return FineTunesResourceWithStreamingResponse(self._client.fine_tunes)
+
+    @cached_property
+    def models(self) -> models.ModelsResourceWithStreamingResponse:
+        from .resources.models import ModelsResourceWithStreamingResponse
+
+        return ModelsResourceWithStreamingResponse(self._client.models)
 
     @cached_property
     def pronunciation_dicts(self) -> pronunciation_dicts.PronunciationDictsResourceWithStreamingResponse:
@@ -828,10 +1014,10 @@ class CartesiaWithStreamedResponse:
         return TTSResourceWithStreamingResponse(self._client.tts)
 
     @cached_property
-    def voice_changer(self) -> voice_changer.VoiceChangerResourceWithStreamingResponse:
-        from .resources.voice_changer import VoiceChangerResourceWithStreamingResponse
+    def watermark(self) -> watermark.WatermarkResourceWithStreamingResponse:
+        from .resources.watermark import WatermarkResourceWithStreamingResponse
 
-        return VoiceChangerResourceWithStreamingResponse(self._client.voice_changer)
+        return WatermarkResourceWithStreamingResponse(self._client.watermark)
 
     @cached_property
     def voices(self) -> voices.VoicesResourceWithStreamingResponse:
@@ -857,6 +1043,30 @@ class AsyncCartesiaWithStreamedResponse:
         return AsyncAgentsResourceWithStreamingResponse(self._client.agents)
 
     @cached_property
+    def balance(self) -> balance.AsyncBalanceResourceWithStreamingResponse:
+        from .resources.balance import AsyncBalanceResourceWithStreamingResponse
+
+        return AsyncBalanceResourceWithStreamingResponse(self._client.balance)
+
+    @cached_property
+    def concurrency(self) -> concurrency.AsyncConcurrencyResourceWithStreamingResponse:
+        from .resources.concurrency import AsyncConcurrencyResourceWithStreamingResponse
+
+        return AsyncConcurrencyResourceWithStreamingResponse(self._client.concurrency)
+
+    @cached_property
+    def usage(self) -> usage.AsyncUsageResourceWithStreamingResponse:
+        from .resources.usage import AsyncUsageResourceWithStreamingResponse
+
+        return AsyncUsageResourceWithStreamingResponse(self._client.usage)
+
+    @cached_property
+    def whoami(self) -> whoami.AsyncWhoamiResourceWithStreamingResponse:
+        from .resources.whoami import AsyncWhoamiResourceWithStreamingResponse
+
+        return AsyncWhoamiResourceWithStreamingResponse(self._client.whoami)
+
+    @cached_property
     def access_token(self) -> access_token.AsyncAccessTokenResourceWithStreamingResponse:
         from .resources.access_token import AsyncAccessTokenResourceWithStreamingResponse
 
@@ -873,6 +1083,12 @@ class AsyncCartesiaWithStreamedResponse:
         from .resources.fine_tunes import AsyncFineTunesResourceWithStreamingResponse
 
         return AsyncFineTunesResourceWithStreamingResponse(self._client.fine_tunes)
+
+    @cached_property
+    def models(self) -> models.AsyncModelsResourceWithStreamingResponse:
+        from .resources.models import AsyncModelsResourceWithStreamingResponse
+
+        return AsyncModelsResourceWithStreamingResponse(self._client.models)
 
     @cached_property
     def pronunciation_dicts(self) -> pronunciation_dicts.AsyncPronunciationDictsResourceWithStreamingResponse:
@@ -893,10 +1109,10 @@ class AsyncCartesiaWithStreamedResponse:
         return AsyncTTSResourceWithStreamingResponse(self._client.tts)
 
     @cached_property
-    def voice_changer(self) -> voice_changer.AsyncVoiceChangerResourceWithStreamingResponse:
-        from .resources.voice_changer import AsyncVoiceChangerResourceWithStreamingResponse
+    def watermark(self) -> watermark.AsyncWatermarkResourceWithStreamingResponse:
+        from .resources.watermark import AsyncWatermarkResourceWithStreamingResponse
 
-        return AsyncVoiceChangerResourceWithStreamingResponse(self._client.voice_changer)
+        return AsyncWatermarkResourceWithStreamingResponse(self._client.watermark)
 
     @cached_property
     def voices(self) -> voices.AsyncVoicesResourceWithStreamingResponse:

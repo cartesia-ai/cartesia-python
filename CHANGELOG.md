@@ -1,44 +1,85 @@
 # Changelog
 
-## [4.2.0](https://github.com/cartesia-ai/cartesia-python/compare/v4.1.0...v4.2.0) (2026-09-02)
+## [5.5.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.4.0...v5.5.0) (2026-12-10)
 
 
 ### Features
 
-* add case_sensitive to pronunciation dict items ([#22](https://github.com/cartesia-ai/cartesia-python/issues/22)) ([29cf503](https://github.com/cartesia-ai/cartesia-python/commit/29cf5031800d359236803f2088ed4cccf8eeede6))
+* **agents:** add initiation_webhook_id to managed agent config ([#136](https://github.com/cartesia-ai/cartesia-python/issues/136)) ([15b70b8](https://github.com/cartesia-ai/cartesia-python/commit/15b70b8042e98ad5e31c4e3b669d86c8afe09edf))
 
-## [4.1.0](https://github.com/cartesia-ai/cartesia-python/compare/v4.0.1...v4.1.0) (2026-08-26)
-
-
-### Features
-
-* add PATCH and DELETE /voices/{id}/accents ([#21](https://github.com/cartesia-ai/cartesia-python/issues/21)) ([a37907e](https://github.com/cartesia-ai/cartesia-python/commit/a37907e62beb4fa05cd92575318c20f891e752f3))
-
-## [4.0.1](https://github.com/cartesia-ai/cartesia-python/compare/v4.0.0...v4.0.1) (2026-08-14)
-
-
-### Documentation
-
-* use a real voice UUID in README TTS examples ([#19](https://github.com/cartesia-ai/cartesia-python/issues/19)) ([a92f254](https://github.com/cartesia-ai/cartesia-python/commit/a92f254de9dbd9e46bdd9a27f866c9c6762ee7aa))
-
-## [4.0.0](https://github.com/cartesia-ai/cartesia-python/compare/v3.5.1...v4.0.0) (2026-08-14)
+## [5.4.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.1...v5.4.0) (2026-12-09)
 
 
 ### Features
 
-* generate SDKs for Cartesia-Version 2026-08-14 ([9c0d2d3](https://github.com/cartesia-ai/cartesia-python/commit/9c0d2d38e03b5a9d7487748d12b3cd10787448f1))
-* **openapi:** add Odia and Urdu languages and accents ([f6b4ea4](https://github.com/cartesia-ai/cartesia-python/commit/f6b4ea44f80e418aacc1c38a7c54f92c49f5fcc8))
+* add balance, concurrency, webhook, traffic allocation, and whoami operations ([#134](https://github.com/cartesia-ai/cartesia-python/issues/134)) ([26c13f2](https://github.com/cartesia-ai/cartesia-python/commit/26c13f2b77001fb3130673adabbc168caf7a55d5))
+
+## [5.3.1](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.0...v5.3.1) (2026-12-09)
+
+
+### Build System
+
+* **deps:** bump astral-sh/setup-uv from 10.3.3 to 10.4.0 ([#127](https://github.com/cartesia-ai/cartesia-python/issues/127)) ([d5ef8c9](https://github.com/cartesia-ai/cartesia-python/commit/d5ef8c9e3cafc3b01813517de3a5901f4b5aa5f1))
+
+## [5.3.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.2.0...v5.3.0) (2026-12-03)
+
+
+### Features
+
+* **voices:** accept accent ids added after the SDK was generated ([03f15db](https://github.com/cartesia-ai/cartesia-python/commit/03f15db0ebc17528ada4d60a0ec9db142022f5ad))
+
+## [5.2.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.1.0...v5.2.0) (2026-11-18)
+
+
+### Features
+
+* accept unlisted values for model, language, and emotion enums ([63895e1](https://github.com/cartesia-ai/cartesia-python/commit/63895e1f1aa10438d5661b3e194bdbc1b0bc489d))
+* add agent sessions and usage, and fix SDK generation gaps ([1cdce87](https://github.com/cartesia-ai/cartesia-python/commit/1cdce87773c33554576578157e99802f36fb61ea))
+
+
+### Build System
+
+* **deps:** bump astral-sh/setup-uv from 10.3.0 to 10.3.3 ([#29](https://github.com/cartesia-ai/cartesia-python/issues/29)) ([8cdbba8](https://github.com/cartesia-ai/cartesia-python/commit/8cdbba815cd33a45518b68a4a075cd092e744229))
+
+## [5.1.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.0.0...v5.1.0) (2026-11-17)
+
+
+### Features
+
+* add agent sessions and usage, and fix SDK generation gaps ([ff63f12](https://github.com/cartesia-ai/cartesia-python/commit/ff63f12d2af2e96a5cd1c335e98044786149bcf5))
+
+## [5.0.0](https://github.com/cartesia-ai/cartesia-python/compare/v4.2.0...v5.0.0) (2026-11-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* map client.agents to managed agents for SDK 5.0
+
+### Features
+
+* map client.agents to managed agents for SDK 5.0 ([b2bfb7a](https://github.com/cartesia-ai/cartesia-python/commit/b2bfb7ace046f616eeb7127b9222c0e0a22888eb))
+* **models:** expose supported synthesis languages ([ad27b84](https://github.com/cartesia-ai/cartesia-python/commit/ad27b84a0058d4ed28df58753e65f8b53073612c))
+* sync OpenAPI operations with docs and add AgentSummary.is_managed ([de041d7](https://github.com/cartesia-ai/cartesia-python/commit/de041d73da73d7d4cc74f48f6bac5407fd815858))
+
+
+### Bug Fixes
+
+* sort types package imports ([#30](https://github.com/cartesia-ai/cartesia-python/issues/30)) ([5970f5f](https://github.com/cartesia-ai/cartesia-python/commit/5970f5fae682ac54ce0e33343e5e5bb68d338ab9))
 
 
 ### Chores
 
-* set next release to 4.0.0 ([bb2a8df](https://github.com/cartesia-ai/cartesia-python/commit/bb2a8df5f06b27a96e5d62dabe01aa4fb5225e0b))
-* set next release to 4.0.0 ([6092dd0](https://github.com/cartesia-ai/cartesia-python/commit/6092dd056ca9c92f16c89d3304ef2e6f9d42ff70))
+* avoid duplicate trunk sync statuses ([#27](https://github.com/cartesia-ai/cartesia-python/issues/27)) ([774afef](https://github.com/cartesia-ai/cartesia-python/commit/774afefbeeccb27ea16db1d17c1110737b8f0471))
 
 
 ### Documentation
 
-* add v3 to v4 migration notes ([#18](https://github.com/cartesia-ai/cartesia-python/issues/18)) ([74f1c50](https://github.com/cartesia-ai/cartesia-python/commit/74f1c50dff8d8f03878c6a8cb60599e79ba528c0))
+* space separate auto-finalize transcript turns ([#26](https://github.com/cartesia-ai/cartesia-python/issues/26)) ([2968b94](https://github.com/cartesia-ai/cartesia-python/commit/2968b948b5358c7458b39fbd71509f176f51e669))
+
+
+### Build System
+
+* **deps:** bump astral-sh/setup-uv from 8.3.2 to 10.3.0 ([#25](https://github.com/cartesia-ai/cartesia-python/issues/25)) ([3cb0419](https://github.com/cartesia-ai/cartesia-python/commit/3cb04193202178ea2e4160e3a3ad86df82ab4982))
 
 ## [3.5.1](https://github.com/cartesia-ai/cartesia-python/compare/v3.5.0...v3.5.1) (2026-07-29)
 

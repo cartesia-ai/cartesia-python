@@ -6,8 +6,8 @@ from typing import Optional
 from typing_extensions import Required, TypedDict
 
 from .._types import FileTypes
-from .voice_accent import VoiceAccent
-from .supported_language import SupportedLanguage
+from .voice_accent_param import VoiceAccentParam
+from .supported_language_param import SupportedLanguageParam
 
 __all__ = ["VoiceCloneParams"]
 
@@ -15,20 +15,21 @@ __all__ = ["VoiceCloneParams"]
 class VoiceCloneParams(TypedDict, total=False):
     clip: Required[FileTypes]
 
-    language: Required[SupportedLanguage]
+    language: Required[SupportedLanguageParam]
     """The language of the voice."""
 
     name: Required[str]
     """The name of the voice."""
 
-    accent: Optional[VoiceAccent]
+    accent: Optional[VoiceAccentParam]
     """Catalog accent id from GET /accents (for example `southern-us` or `parisian`).
 
-    Display names are rejected on this API version.
+    Display names are rejected on this API version. The SDK lists the accents it was
+    generated with; newer ids from GET /accents are accepted too.
     """
 
     base_voice_id: Optional[str]
-    """Optional base voice ID that the cloned voice is derived from."""
+    """Deprecated. The API ignores this field."""
 
     description: Optional[str]
     """A description for the voice."""
