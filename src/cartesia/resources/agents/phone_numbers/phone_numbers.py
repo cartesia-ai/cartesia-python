@@ -279,7 +279,11 @@ class PhoneNumbersResource(SyncAPIResource):
         Args:
           label: A human-readable name for the phone number.
 
-          number: The phone number in E.164 format.
+          number: The phone number in E.164 format, such as `+14155551234`. A SIP trunk also
+              accepts a SIP user: the user part of `sip:<user>@sip.cartesia.ai`, such as
+              `support`, of up to 64 letters and digits. Inbound SIP calls route to the number
+              whose value exactly matches the user part of the call's To header, case and
+              leading `+` included.
 
           provider: Reference to the provider. Pass `{ "id": "..." }` for an existing provider, or
               `{ "type": "twilio", "account_sid": "...", "region": "..." }` to look up by
@@ -619,7 +623,11 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         Args:
           label: A human-readable name for the phone number.
 
-          number: The phone number in E.164 format.
+          number: The phone number in E.164 format, such as `+14155551234`. A SIP trunk also
+              accepts a SIP user: the user part of `sip:<user>@sip.cartesia.ai`, such as
+              `support`, of up to 64 letters and digits. Inbound SIP calls route to the number
+              whose value exactly matches the user part of the call's To header, case and
+              leading `+` included.
 
           provider: Reference to the provider. Pass `{ "id": "..." }` for an existing provider, or
               `{ "type": "twilio", "account_sid": "...", "region": "..." }` to look up by

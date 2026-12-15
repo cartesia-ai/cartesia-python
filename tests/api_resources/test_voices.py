@@ -36,6 +36,7 @@ class TestVoices:
         voice = client.voices.update(
             id="id",
             accent="southern-us",
+            access="private",
             description="description",
             gender="masculine",
             name="name",
@@ -225,6 +226,7 @@ class TestVoices:
             language="en",
             name="name",
             accent="southern-us",
+            access="private",
             base_voice_id="base_voice_id",
             description="description",
         )
@@ -466,6 +468,7 @@ class TestAsyncVoices:
         voice = await async_client.voices.update(
             id="id",
             accent="southern-us",
+            access="private",
             description="description",
             gender="masculine",
             name="name",
@@ -655,6 +658,7 @@ class TestAsyncVoices:
             language="en",
             name="name",
             accent="southern-us",
+            access="private",
             base_voice_id="base_voice_id",
             description="description",
         )

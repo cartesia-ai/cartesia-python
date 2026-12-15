@@ -29,7 +29,11 @@ class PhoneNumberProvisionResponse(BaseModel):
     """UTC timestamp when the phone number was created."""
 
     number: str
-    """The phone number in E.164 format (e.g. +14155551234)."""
+    """The phone number in E.164 format, such as `+14155551234`.
+
+    On a SIP trunk, it can instead be a SIP user, such as `support` for
+    `sip:support@sip.cartesia.ai`.
+    """
 
     updated_at: datetime
     """UTC timestamp when the phone number was last updated."""

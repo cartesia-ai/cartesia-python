@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import TypedDict
+from typing_extensions import Literal, TypedDict
 
 from .voice_accent_param import VoiceAccentParam
 from .gender_presentation import GenderPresentation
@@ -17,6 +17,13 @@ class VoiceUpdateParams(TypedDict, total=False):
 
     Display names are rejected on this API version. The SDK lists the accents it was
     generated with; newer ids from GET /accents are accepted too.
+    """
+
+    access: Literal["private", "public"]
+    """Who can use the voice.
+
+    `public` lets any Cartesia user with the voice ID use it. `private` restricts it
+    to your organization.
     """
 
     description: str

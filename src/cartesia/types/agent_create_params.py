@@ -32,6 +32,8 @@ __all__ = [
     "ConfigModelFallbackStrategyUnionMember1",
     "ConfigSystemTools",
     "ConfigSystemToolsEndCall",
+    "ConfigSystemToolsSayVerbatim",
+    "ConfigSystemToolsSayVerbatimMessage",
     "ConfigSystemToolsSendDtmf",
     "ConfigSystemToolsSkipTurn",
     "ConfigSystemToolsTransferToNumber",
@@ -351,6 +353,40 @@ class ConfigSystemToolsEndCall(TypedDict, total=False):
     """
 
 
+class ConfigSystemToolsSayVerbatimMessage(TypedDict, total=False):
+    condition: Required[str]
+    """When the agent should say this message."""
+
+    name: Required[str]
+    """Identifies the message, such as `recording_consent`. Unique within the list."""
+
+    text: Required[str]
+    """What the agent says, word for word. Supports `{{name}}` references."""
+
+
+class ConfigSystemToolsSayVerbatim(TypedDict, total=False):
+    """
+    Say fixed messages word for word, without the caller being able to interrupt them. The agent says a message by name when its condition is met. Use it for disclosures and consent questions that must be said exactly as written. Omit or set to `null` to disable this tool.
+    """
+
+    messages: Required[Iterable[ConfigSystemToolsSayVerbatimMessage]]
+    """Messages the agent says word for word, each when its condition is met."""
+
+    description: Optional[str]
+    """What the tool does and when the agent should use it.
+
+    Set to `null` to use the default system-optimized description.
+    """
+
+    interruptions: Literal["ignore", "respond_after"]
+    """
+    How the agent handles the caller speaking during the message, which they cannot
+    interrupt. `respond_after` replies to what they said once the message has
+    played, and `ignore` keeps it as context without replying. Defaults to
+    `respond_after`.
+    """
+
+
 class ConfigSystemToolsSendDtmf(TypedDict, total=False):
     """Configuration for sending DTMF tones.
 
@@ -487,6 +523,14 @@ class ConfigSystemTools(TypedDict, total=False):
 
     end_call: Optional[ConfigSystemToolsEndCall]
     """Configuration for ending the call. Omit or set to `null` to disable this tool."""
+
+    say_verbatim: Optional[ConfigSystemToolsSayVerbatim]
+    """
+    Say fixed messages word for word, without the caller being able to interrupt
+    them. The agent says a message by name when its condition is met. Use it for
+    disclosures and consent questions that must be said exactly as written. Omit or
+    set to `null` to disable this tool.
+    """
 
     send_dtmf: Optional[ConfigSystemToolsSendDtmf]
     """Configuration for sending DTMF tones.

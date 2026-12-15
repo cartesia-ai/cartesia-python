@@ -71,6 +71,7 @@ class VoicesResource(SyncAPIResource):
         id: str,
         *,
         accent: Optional[VoiceAccentParam] | Omit = omit,
+        access: Literal["private", "public"] | Omit = omit,
         description: str | Omit = omit,
         gender: Optional[GenderPresentation] | Omit = omit,
         name: str | Omit = omit,
@@ -94,6 +95,9 @@ class VoicesResource(SyncAPIResource):
               Display names are rejected on this API version. The SDK lists the accents it was
               generated with; newer ids from GET /accents are accepted too.
 
+          access: Who can use the voice. `public` lets any Cartesia user with the voice ID use it.
+              `private` restricts it to your organization.
+
           description: The description of the voice.
 
           name: The name of the voice.
@@ -113,6 +117,7 @@ class VoicesResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "accent": accent,
+                    "access": access,
                     "description": description,
                     "gender": gender,
                     "name": name,
@@ -286,6 +291,7 @@ class VoicesResource(SyncAPIResource):
         language: SupportedLanguageParam,
         name: str,
         accent: Optional[VoiceAccentParam] | Omit = omit,
+        access: Literal["private", "public"] | Omit = omit,
         base_voice_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -310,6 +316,9 @@ class VoicesResource(SyncAPIResource):
               Display names are rejected on this API version. The SDK lists the accents it was
               generated with; newer ids from GET /accents are accepted too.
 
+          access: Who can use the voice. `public` lets any Cartesia user with the voice ID use it.
+              `private` restricts it to your organization.
+
           base_voice_id: Deprecated. The API ignores this field.
 
           description: A description for the voice.
@@ -328,6 +337,7 @@ class VoicesResource(SyncAPIResource):
                 "language": language,
                 "name": name,
                 "accent": accent,
+                "access": access,
                 "base_voice_id": base_voice_id,
                 "description": description,
             },
@@ -552,6 +562,7 @@ class AsyncVoicesResource(AsyncAPIResource):
         id: str,
         *,
         accent: Optional[VoiceAccentParam] | Omit = omit,
+        access: Literal["private", "public"] | Omit = omit,
         description: str | Omit = omit,
         gender: Optional[GenderPresentation] | Omit = omit,
         name: str | Omit = omit,
@@ -575,6 +586,9 @@ class AsyncVoicesResource(AsyncAPIResource):
               Display names are rejected on this API version. The SDK lists the accents it was
               generated with; newer ids from GET /accents are accepted too.
 
+          access: Who can use the voice. `public` lets any Cartesia user with the voice ID use it.
+              `private` restricts it to your organization.
+
           description: The description of the voice.
 
           name: The name of the voice.
@@ -594,6 +608,7 @@ class AsyncVoicesResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "accent": accent,
+                    "access": access,
                     "description": description,
                     "gender": gender,
                     "name": name,
@@ -767,6 +782,7 @@ class AsyncVoicesResource(AsyncAPIResource):
         language: SupportedLanguageParam,
         name: str,
         accent: Optional[VoiceAccentParam] | Omit = omit,
+        access: Literal["private", "public"] | Omit = omit,
         base_voice_id: Optional[str] | Omit = omit,
         description: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -791,6 +807,9 @@ class AsyncVoicesResource(AsyncAPIResource):
               Display names are rejected on this API version. The SDK lists the accents it was
               generated with; newer ids from GET /accents are accepted too.
 
+          access: Who can use the voice. `public` lets any Cartesia user with the voice ID use it.
+              `private` restricts it to your organization.
+
           base_voice_id: Deprecated. The API ignores this field.
 
           description: A description for the voice.
@@ -809,6 +828,7 @@ class AsyncVoicesResource(AsyncAPIResource):
                 "language": language,
                 "name": name,
                 "accent": accent,
+                "access": access,
                 "base_voice_id": base_voice_id,
                 "description": description,
             },

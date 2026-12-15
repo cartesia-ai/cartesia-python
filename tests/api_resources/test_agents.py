@@ -94,6 +94,17 @@ class TestAgents:
                         "description": "x",
                         "pre_tool_speech": "auto",
                     },
+                    "say_verbatim": {
+                        "messages": [
+                            {
+                                "condition": "x",
+                                "name": "name",
+                                "text": "x",
+                            }
+                        ],
+                        "description": "x",
+                        "interruptions": "ignore",
+                    },
                     "send_dtmf": {
                         "description": "x",
                         "pre_tool_speech": "auto",
@@ -276,6 +287,17 @@ class TestAgents:
                     "end_call": {
                         "description": "x",
                         "pre_tool_speech": "auto",
+                    },
+                    "say_verbatim": {
+                        "description": "x",
+                        "interruptions": "ignore",
+                        "messages": [
+                            {
+                                "condition": "x",
+                                "name": "name",
+                                "text": "x",
+                            }
+                        ],
                     },
                     "send_dtmf": {
                         "description": "x",
@@ -515,6 +537,17 @@ class TestAsyncAgents:
                         "description": "x",
                         "pre_tool_speech": "auto",
                     },
+                    "say_verbatim": {
+                        "messages": [
+                            {
+                                "condition": "x",
+                                "name": "name",
+                                "text": "x",
+                            }
+                        ],
+                        "description": "x",
+                        "interruptions": "ignore",
+                    },
                     "send_dtmf": {
                         "description": "x",
                         "pre_tool_speech": "auto",
@@ -697,6 +730,17 @@ class TestAsyncAgents:
                     "end_call": {
                         "description": "x",
                         "pre_tool_speech": "auto",
+                    },
+                    "say_verbatim": {
+                        "description": "x",
+                        "interruptions": "ignore",
+                        "messages": [
+                            {
+                                "condition": "x",
+                                "name": "name",
+                                "text": "x",
+                            }
+                        ],
                     },
                     "send_dtmf": {
                         "description": "x",

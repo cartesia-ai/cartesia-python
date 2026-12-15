@@ -33,9 +33,11 @@ class TestPronunciationDicts:
     def test_method_create_with_all_params(self, client: Cartesia) -> None:
         pronunciation_dict = client.pronunciation_dicts.create(
             name="name",
+            access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
@@ -124,9 +126,11 @@ class TestPronunciationDicts:
     def test_method_update_with_all_params(self, client: Cartesia) -> None:
         pronunciation_dict = client.pronunciation_dicts.update(
             id="id",
+            access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
@@ -268,9 +272,11 @@ class TestAsyncPronunciationDicts:
     async def test_method_create_with_all_params(self, async_client: AsyncCartesia) -> None:
         pronunciation_dict = await async_client.pronunciation_dicts.create(
             name="name",
+            access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
@@ -359,9 +365,11 @@ class TestAsyncPronunciationDicts:
     async def test_method_update_with_all_params(self, async_client: AsyncCartesia) -> None:
         pronunciation_dict = await async_client.pronunciation_dicts.update(
             id="id",
+            access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }

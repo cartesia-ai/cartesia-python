@@ -39,6 +39,8 @@ __all__ = [
     "ConfigSystemToolsTransferToNumberTransferDestination",
     "ConfigSystemToolsTransferToNumberTransferDestinationUnionMember0",
     "ConfigSystemToolsTransferToNumberTransferDestinationUnionMember1",
+    "ConfigSystemToolsSayVerbatim",
+    "ConfigSystemToolsSayVerbatimMessage",
     "ConfigSystemToolsSkipTurn",
     "ConfigSystemToolsVoicemailDetection",
     "ConfigTool",
@@ -382,6 +384,40 @@ class ConfigSystemToolsTransferToNumber(BaseModel):
     """Destinations the agent can transfer calls to."""
 
 
+class ConfigSystemToolsSayVerbatimMessage(BaseModel):
+    condition: str
+    """When the agent should say this message."""
+
+    name: str
+    """Identifies the message, such as `recording_consent`. Unique within the list."""
+
+    text: str
+    """What the agent says, word for word. Supports `{{name}}` references."""
+
+
+class ConfigSystemToolsSayVerbatim(BaseModel):
+    """
+    Say fixed messages word for word, without the caller being able to interrupt them. The agent says a message by name when its condition is met. Use it for disclosures and consent questions that must be said exactly as written. Set to `null` to disable this tool.
+    """
+
+    description: Optional[str] = None
+    """What the tool does and when the agent should use it.
+
+    Set to `null` to use the default system-optimized description.
+    """
+
+    interruptions: Literal["ignore", "respond_after"]
+    """
+    How the agent handles the caller speaking during the message, which they cannot
+    interrupt. `respond_after` replies to what they said once the message has
+    played, and `ignore` keeps it as context without replying. Defaults to
+    `respond_after`.
+    """
+
+    messages: List[ConfigSystemToolsSayVerbatimMessage]
+    """Messages the agent says word for word, each when its condition is met."""
+
+
 class ConfigSystemToolsSkipTurn(BaseModel):
     """
     Skip the agent's turn when the user asks for time to think or perform an action, such as "Give me a second" or "Let me check". Existing check-in timing stays unchanged unless `wait_timeout_secs` is configured. A configured timeout temporarily changes the check-in timer; user speech or DTMF restores the original timeout. Set this tool to `null` to disable it.
@@ -446,6 +482,14 @@ class ConfigSystemTools(BaseModel):
 
     transfer_to_number: Optional[ConfigSystemToolsTransferToNumber] = None
     """Configuration for transferring the call. Set to `null` to disable this tool."""
+
+    say_verbatim: Optional[ConfigSystemToolsSayVerbatim] = None
+    """
+    Say fixed messages word for word, without the caller being able to interrupt
+    them. The agent says a message by name when its condition is met. Use it for
+    disclosures and consent questions that must be said exactly as written. Set to
+    `null` to disable this tool.
+    """
 
     skip_turn: Optional[ConfigSystemToolsSkipTurn] = None
     """

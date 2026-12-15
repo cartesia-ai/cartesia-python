@@ -13,7 +13,13 @@ class PhoneNumberImportParams(TypedDict, total=False):
     """A human-readable name for the phone number."""
 
     number: Required[str]
-    """The phone number in E.164 format."""
+    """The phone number in E.164 format, such as `+14155551234`.
+
+    A SIP trunk also accepts a SIP user: the user part of
+    `sip:<user>@sip.cartesia.ai`, such as `support`, of up to 64 letters and digits.
+    Inbound SIP calls route to the number whose value exactly matches the user part
+    of the call's To header, case and leading `+` included.
+    """
 
     provider: Required[Provider]
     """Reference to the provider.
