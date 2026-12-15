@@ -21,7 +21,6 @@ from .._response import (
 from ..pagination import SyncCursorIDPage, AsyncCursorIDPage
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.pronunciation_dict import PronunciationDict
-from ..types.pronunciation_dict_item_param import PronunciationDictItemParam
 
 __all__ = ["PronunciationDictsResource", "AsyncPronunciationDictsResource"]
 
@@ -51,7 +50,8 @@ class PronunciationDictsResource(SyncAPIResource):
         *,
         name: str,
         access: Literal["private", "public"] | Omit = omit,
-        items: Optional[Iterable[PronunciationDictItemParam]] | Omit = omit,
+        description: str | Omit = omit,
+        items: Optional[Iterable[pronunciation_dict_create_params.Item]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -67,6 +67,8 @@ class PronunciationDictsResource(SyncAPIResource):
 
           access: Who can use the dictionary. `public` lets any Cartesia user with the dictionary
               ID use it. `private` restricts it to your organization.
+
+          description: Description of the pronunciation dictionary
 
           items: Optional initial list of pronunciation mappings
 
@@ -84,6 +86,7 @@ class PronunciationDictsResource(SyncAPIResource):
                 {
                     "name": name,
                     "access": access,
+                    "description": description,
                     "items": items,
                 },
                 pronunciation_dict_create_params.PronunciationDictCreateParams,
@@ -132,7 +135,8 @@ class PronunciationDictsResource(SyncAPIResource):
         id: str,
         *,
         access: Literal["private", "public"] | Omit = omit,
-        items: Optional[Iterable[PronunciationDictItemParam]] | Omit = omit,
+        description: str | Omit = omit,
+        items: Optional[Iterable[pronunciation_dict_update_params.Item]] | Omit = omit,
         name: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -148,6 +152,8 @@ class PronunciationDictsResource(SyncAPIResource):
 
         `public` lets any Cartesia user with the dictionary
               ID use it. `private` restricts it to your organization.
+
+          description: New description for the pronunciation dictionary
 
           items: Updated list of pronunciation mappings
 
@@ -168,6 +174,7 @@ class PronunciationDictsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "access": access,
+                    "description": description,
                     "items": items,
                     "name": name,
                 },
@@ -296,7 +303,8 @@ class AsyncPronunciationDictsResource(AsyncAPIResource):
         *,
         name: str,
         access: Literal["private", "public"] | Omit = omit,
-        items: Optional[Iterable[PronunciationDictItemParam]] | Omit = omit,
+        description: str | Omit = omit,
+        items: Optional[Iterable[pronunciation_dict_create_params.Item]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -312,6 +320,8 @@ class AsyncPronunciationDictsResource(AsyncAPIResource):
 
           access: Who can use the dictionary. `public` lets any Cartesia user with the dictionary
               ID use it. `private` restricts it to your organization.
+
+          description: Description of the pronunciation dictionary
 
           items: Optional initial list of pronunciation mappings
 
@@ -329,6 +339,7 @@ class AsyncPronunciationDictsResource(AsyncAPIResource):
                 {
                     "name": name,
                     "access": access,
+                    "description": description,
                     "items": items,
                 },
                 pronunciation_dict_create_params.PronunciationDictCreateParams,
@@ -377,7 +388,8 @@ class AsyncPronunciationDictsResource(AsyncAPIResource):
         id: str,
         *,
         access: Literal["private", "public"] | Omit = omit,
-        items: Optional[Iterable[PronunciationDictItemParam]] | Omit = omit,
+        description: str | Omit = omit,
+        items: Optional[Iterable[pronunciation_dict_update_params.Item]] | Omit = omit,
         name: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -393,6 +405,8 @@ class AsyncPronunciationDictsResource(AsyncAPIResource):
 
         `public` lets any Cartesia user with the dictionary
               ID use it. `private` restricts it to your organization.
+
+          description: New description for the pronunciation dictionary
 
           items: Updated list of pronunciation mappings
 
@@ -413,6 +427,7 @@ class AsyncPronunciationDictsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "access": access,
+                    "description": description,
                     "items": items,
                     "name": name,
                 },

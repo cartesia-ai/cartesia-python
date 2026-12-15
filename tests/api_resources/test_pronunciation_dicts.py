@@ -34,9 +34,10 @@ class TestPronunciationDicts:
         pronunciation_dict = client.pronunciation_dicts.create(
             name="name",
             access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
@@ -126,9 +127,10 @@ class TestPronunciationDicts:
         pronunciation_dict = client.pronunciation_dicts.update(
             id="id",
             access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
@@ -271,9 +273,10 @@ class TestAsyncPronunciationDicts:
         pronunciation_dict = await async_client.pronunciation_dicts.create(
             name="name",
             access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
@@ -363,9 +366,10 @@ class TestAsyncPronunciationDicts:
         pronunciation_dict = await async_client.pronunciation_dicts.update(
             id="id",
             access="private",
+            description="description",
             items=[
                 {
-                    "alias": "alias",
+                    "pronunciation": "pronunciation",
                     "text": "text",
                     "case_sensitive": True,
                 }
