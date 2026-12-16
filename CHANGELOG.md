@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.6.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.5.0...v5.6.0) (2026-12-16)
+
+
+### Features
+
+* **agents:** add say_verbatim system tool ([bd87090](https://github.com/cartesia-ai/cartesia-python/commit/bd870908737ff3bd25f63163d46bba0ee390f8d3))
+
+
+### Chores
+
+* merge production main into staging ([5d76bc5](https://github.com/cartesia-ai/cartesia-python/commit/5d76bc5ede74cbb15169be2f4a953a7f8f6ab7f5))
+
+
+### Documentation
+
+* **phone-numbers:** accept a SIP user as a SIP trunk number ([db345fb](https://github.com/cartesia-ai/cartesia-python/commit/db345fbc904cd701c0bd00caa0a8afe6fed192d5))
+
 ## [5.5.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.4.0...v5.5.0) (2026-12-10)
 
 
