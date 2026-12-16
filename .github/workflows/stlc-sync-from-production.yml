@@ -4,16 +4,14 @@ name: Sync from production
 # This keeps staging and production identical and linear so the next `stlc build` 
 # reseals against the released state.
 #
-# Triggered by the production-side release dispatch and by a periodic poll.
+# Triggered by production on every push to its `main` (prod-pushed), on a release
+# (prod-released), and by a periodic poll as a safety net for missed dispatches.
 on:
   schedule:
-    # Polls for non-release production changes. If you take frequent 
-    # community PRs, tighten this or add an eager `on: push: [main]`
-    # dispatch on production alongside the release one.
     - cron: '17 */6 * * *'
   workflow_dispatch: {}
   repository_dispatch:
-    types: [prod-released]
+    types: [prod-pushed, prod-released]
 
 permissions:
   # The back-sync push is done with a scoped stlc-App token (below), not the
@@ -22,7 +20,7 @@ permissions:
 
 concurrency:
   group: stlc-sync-from-production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sync:

@@ -6,13 +6,18 @@ name: Promote SDKs
 # custom-code commit stays an ancestor of both, and there is no divergence to
 # heal on the next `stlc build`.
 #
-# Manual dispatch (workflow_dispatch): spec/codegen changes accumulate on
-# staging `main`, and a maintainer promotes the batch in one fast-forward when
-# ready to cut a release. Optionally gate each run behind a required-reviewer
-# approval - see the `environment` note on the job below. release-please then
-# opens its version/changelog PR on production on top.
+# Promote the exact main commit tested by staging CI. The manual path is
+# retained for maintainers. Both paths use a non-forced push.
 on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
   workflow_dispatch: {}
+
+concurrency:
+  group: stlc-promote
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -20,10 +25,13 @@ permissions:
 jobs:
   promote:
     runs-on: ubuntu-latest
-    if: github.repository == 'cartesia-ai/cartesia-python-staging'
-    # Optional: add required reviewers on each promote run before the fast-forward push. 
-    # With no reviewers it only scopes secrets/variables and adds no gate, so the manual dispatch
-    # above is the only checkpoint. Remove this line if you don't use it.
+    if: >-
+      github.repository == 'cartesia-ai/cartesia-python-staging' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success'))
     environment: production
     env:
       PRODUCTION_REPO: cartesia-ai/cartesia-python
@@ -31,6 +39,7 @@ jobs:
       - name: Check out staging
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -56,30 +65,15 @@ jobs:
             "https://x-access-token:${GH_TOKEN}@github.com/${PRODUCTION_REPO}.git"
           git fetch production main
 
-      - name: Check whether production already has staging's content
-        id: diff
+      - name: Promote only the tested commit
         run: |
-          # After a release, production carries release-please's version/changelog 
-          # commits that staging lacks. Ask whether merging staging into production 
-          # would change production's tree: if not, production already has staging's content.
-          MERGED=$(git merge-tree --write-tree production/main origin/main) || MERGED=conflict
-          PRODUCTION_TREE=$(git rev-parse 'production/main^{tree}')
-          if [ "$MERGED" = "$PRODUCTION_TREE" ]; then
-            echo "Production already contains staging's content. Nothing to promote."
-            echo "synced=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "synced=false" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          if git merge-base --is-ancestor HEAD production/main; then
+            echo "Already promoted or superseded."
+            exit 0
           fi
-
-      - name: Promote staging to production (fast-forward)
-        if: steps.diff.outputs.synced == 'false'
-        run: |
-          # Refuse unless production/main is an ancestor of staging/main. If it
-          # isn't, the trunks have forked (someone advanced production out of
-          # band without back-syncing first) and a fast-forward is unsafe.
-          if ! git merge-base --is-ancestor production/main origin/main; then
-            echo "::error title=Promote blocked::production/main is not an ancestor of staging main. Back-sync production into staging first."
+          if ! git merge-base --is-ancestor production/main HEAD; then
+            echo "::error::Sync production into staging and let CI run again."
             exit 1
           fi
-          git push production origin/main:refs/heads/main
-          echo "Fast-forwarded production/main to staging/main."
+          git push production HEAD:refs/heads/main
