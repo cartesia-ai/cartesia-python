@@ -1,5 +1,26 @@
 # Changelog
 
+## [5.5.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.4.0...v5.5.0) (2026-12-10)
+
+
+### Features
+
+* **agents:** add initiation_webhook_id to managed agent config ([#136](https://github.com/cartesia-ai/cartesia-python/issues/136)) ([15b70b8](https://github.com/cartesia-ai/cartesia-python/commit/15b70b8042e98ad5e31c4e3b669d86c8afe09edf))
+
+## [5.4.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.1...v5.4.0) (2026-12-09)
+
+
+### Features
+
+* add balance, concurrency, webhook, traffic allocation, and whoami operations ([#134](https://github.com/cartesia-ai/cartesia-python/issues/134)) ([26c13f2](https://github.com/cartesia-ai/cartesia-python/commit/26c13f2b77001fb3130673adabbc168caf7a55d5))
+
+## [5.3.1](https://github.com/cartesia-ai/cartesia-python/compare/v5.3.0...v5.3.1) (2026-12-09)
+
+
+### Build System
+
+* **deps:** bump astral-sh/setup-uv from 10.3.3 to 10.4.0 ([#127](https://github.com/cartesia-ai/cartesia-python/issues/127)) ([d5ef8c9](https://github.com/cartesia-ai/cartesia-python/commit/d5ef8c9e3cafc3b01813517de3a5901f4b5aa5f1))
+
 ## [5.3.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.2.0...v5.3.0) (2026-12-03)
 
 
