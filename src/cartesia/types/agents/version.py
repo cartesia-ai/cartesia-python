@@ -116,6 +116,8 @@ class ConfigKnowledgeBaseFolder(BaseModel):
 
 
 class ConfigLanguagePresets(BaseModel):
+    initial_message: Optional[str] = None
+
     normalization: Optional[str] = None
 
     voice_id: Optional[str] = None
@@ -134,10 +136,14 @@ class ConfigLanguage(BaseModel):
     Settings for each language, keyed by a language, such as es, or a locale, such
     as es-MX. A preset applies whenever the agent speaks exactly its tag, the
     primary included, so a preset for es doesn't apply to es-MX. presets.voice_id is
-    the voice the agent speaks the language with, and presets.normalization the
-    locale it uses to read the language's numbers, dates and currencies.
-    presets.voice_id is absent when the language uses the agent's voice, and
-    presets.normalization when it uses the language's own rules.
+    the voice the agent speaks the language with, presets.normalization the locale
+    it uses to read the language's numbers, dates and currencies, and
+    presets.initial_message the message it says first when a call starts in the
+    language, in place of the agent's top-level initial_message. An empty
+    presets.initial_message (`""`) means no introduction, so the agent stays silent
+    until the user speaks. presets.voice_id is absent when the language uses the
+    agent's voice, presets.normalization when it uses the language's own rules, and
+    presets.initial_message when it uses the agent's top-level initial_message.
     """
 
     primary: str

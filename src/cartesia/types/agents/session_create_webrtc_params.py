@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Dict, Union, Optional
 from typing_extensions import Literal, TypedDict
 
+from ..._types import SequenceNotStr
 from ..emotion import Emotion
 
 __all__ = [
@@ -13,6 +14,7 @@ __all__ = [
     "ConfigOverridesAudio",
     "ConfigOverridesAudioOutput",
     "ConfigOverridesLanguage",
+    "ConfigOverridesLanguagePresets",
 ]
 
 
@@ -49,7 +51,47 @@ class ConfigOverridesAudio(TypedDict, total=False):
     output: ConfigOverridesAudioOutput
 
 
+class ConfigOverridesLanguagePresets(TypedDict, total=False):
+    initial_message: str
+    """
+    Message the agent says first when this call starts in this language, in place of
+    the top-level `initial_message`, including one set in these overrides. Set it to
+    `""` for no introduction, so the agent stays silent until the user speaks. May
+    include dynamic variables, such as `{{customer_name}}`. If a variable used here
+    has no value when the call starts, the call is refused with a
+    missing_dynamic_variables error.
+    """
+
+    normalization: str
+    """
+    Locale the agent uses to read this language's numbers, dates and currencies,
+    such as `en-IN`. Omit to use the language's own rules.
+    """
+
+    voice_id: str
+    """
+    ID of the voice the agent speaks this language with, instead of
+    `audio.output.voice_id`.
+    """
+
+
 class ConfigOverridesLanguage(TypedDict, total=False):
+    additional: SequenceNotStr[str]
+    """Other languages the caller can switch to during this call, in order.
+
+    Each is a language, such as `fr`, or a locale, such as `es-MX`. Replaces the
+    published list; `[]` allows none. Omit to inherit the published list. Each base
+    language may appear only once, except that the primary may repeat here.
+    """
+
+    presets: Dict[str, ConfigOverridesLanguagePresets]
+    """
+    Settings for each language during this call, keyed by a language, such as `es`,
+    or a locale, such as `es-MX`. Replaces the published presets; `{}` clears them.
+    Omit to inherit the published presets. A preset applies whenever the agent
+    speaks exactly its tag, the primary included.
+    """
+
     primary: Optional[
         Literal[
             "en",
@@ -171,7 +213,9 @@ class ConfigOverrides(TypedDict, total=False):
     initial_message: Optional[str]
     """Message spoken when the call begins.
 
-    Set to `null` to wait for the caller to speak first.
+    Set to `null` to wait for the caller to speak first. If the call's primary
+    language has a preset with its own `initial_message`, that message is used
+    instead.
     """
 
     instructions: str

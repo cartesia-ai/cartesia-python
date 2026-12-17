@@ -43,7 +43,17 @@ class TestSessions:
                 },
                 "initial_message": "initial_message",
                 "instructions": "x",
-                "language": {"primary": "en"},
+                "language": {
+                    "additional": ["string"],
+                    "presets": {
+                        "foo": {
+                            "initial_message": "initial_message",
+                            "normalization": "normalization",
+                            "voice_id": "x",
+                        }
+                    },
+                    "primary": "en",
+                },
             },
             dynamic_variables={"foo": "string"},
         )
@@ -106,7 +116,17 @@ class TestSessions:
                 },
                 "initial_message": "initial_message",
                 "instructions": "x",
-                "language": {"primary": "en"},
+                "language": {
+                    "additional": ["string"],
+                    "presets": {
+                        "foo": {
+                            "initial_message": "initial_message",
+                            "normalization": "normalization",
+                            "voice_id": "x",
+                        }
+                    },
+                    "primary": "en",
+                },
             },
             dynamic_variables={"foo": "string"},
         )
@@ -175,7 +195,17 @@ class TestAsyncSessions:
                 },
                 "initial_message": "initial_message",
                 "instructions": "x",
-                "language": {"primary": "en"},
+                "language": {
+                    "additional": ["string"],
+                    "presets": {
+                        "foo": {
+                            "initial_message": "initial_message",
+                            "normalization": "normalization",
+                            "voice_id": "x",
+                        }
+                    },
+                    "primary": "en",
+                },
             },
             dynamic_variables={"foo": "string"},
         )
@@ -238,7 +268,17 @@ class TestAsyncSessions:
                 },
                 "initial_message": "initial_message",
                 "instructions": "x",
-                "language": {"primary": "en"},
+                "language": {
+                    "additional": ["string"],
+                    "presets": {
+                        "foo": {
+                            "initial_message": "initial_message",
+                            "normalization": "normalization",
+                            "voice_id": "x",
+                        }
+                    },
+                    "primary": "en",
+                },
             },
             dynamic_variables={"foo": "string"},
         )

@@ -60,6 +60,7 @@ class TestAgents:
                     "additional": ["string"],
                     "presets": {
                         "foo": {
+                            "initial_message": "initial_message",
                             "normalization": "normalization",
                             "voice_id": "x",
                         }
@@ -254,6 +255,7 @@ class TestAgents:
                     "additional": ["string"],
                     "presets": {
                         "foo": {
+                            "initial_message": "initial_message",
                             "normalization": "normalization",
                             "voice_id": "x",
                         }
@@ -503,6 +505,7 @@ class TestAsyncAgents:
                     "additional": ["string"],
                     "presets": {
                         "foo": {
+                            "initial_message": "initial_message",
                             "normalization": "normalization",
                             "voice_id": "x",
                         }
@@ -697,6 +700,7 @@ class TestAsyncAgents:
                     "additional": ["string"],
                     "presets": {
                         "foo": {
+                            "initial_message": "initial_message",
                             "normalization": "normalization",
                             "voice_id": "x",
                         }

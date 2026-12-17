@@ -138,6 +138,17 @@ class ConfigKnowledgeBaseFolder(TypedDict, total=False):
 
 
 class ConfigLanguagePresets(TypedDict, total=False):
+    initial_message: str
+    """
+    Message the agent says first when a call starts in this language, in place of
+    the agent's top-level initial_message. To use the top-level initial_message,
+    leave this field out of the preset. Set it explicitly to `""` (an empty string)
+    for no introduction, so the agent stays silent until the user speaks. May
+    include dynamic variables, such as `{{customer_name}}`. If a variable used here
+    has no value when the call starts, the call is refused with a
+    missing_dynamic_variables error.
+    """
+
     normalization: str
     """
     Locale the agent uses to read this language's numbers, dates and currencies,
