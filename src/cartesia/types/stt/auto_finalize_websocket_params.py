@@ -53,7 +53,7 @@ class AutoFinalizeWebsocketParams(TypedDict, total=False):
     turn_eager_end_threshold: float
     """Threshold below which to eager end the turn.
 
-    Default: 0.4. Range: 0.3-0.6. Must stay between the end and start thresholds.
+    Default: 0.6. Range: 0.3-0.8. Must stay between the end and start thresholds.
 
     See
     [Configuring turn detection](https://docs.cartesia.ai/use-the-api/stt/turns#configuring-turn-detection)
@@ -63,7 +63,7 @@ class AutoFinalizeWebsocketParams(TypedDict, total=False):
     turn_end_threshold: float
     """Threshold below which to end the turn.
 
-    Default: 0.2. Range: 0.05-0.5. Must stay below the eager end threshold.
+    Default: 0.3. Range: 0.05-0.5. Must stay below the eager end threshold.
 
     See
     [Configuring turn detection](https://docs.cartesia.ai/use-the-api/stt/turns#configuring-turn-detection)
@@ -72,8 +72,11 @@ class AutoFinalizeWebsocketParams(TypedDict, total=False):
 
     turn_end_timeout_ms: float
     """
-    Maximum amount of time in milliseconds that the model will wait after the user
-    stops speaking before ending the turn. Default: 5600. Range: 640-11200.
+    The longest a turn can go without new transcript text before the model ends it,
+    in milliseconds. The clock restarts each time new text arrives, so low values
+    can end a turn while the user is still talking. We highly recommend not setting
+    it below the default, 5600. Lower values can cut users off mid-sentence. For
+    lower latency, use `turn.eager_end` instead. Default: 5600. Range: 640-11200.
 
     See
     [Configuring turn detection](https://docs.cartesia.ai/use-the-api/stt/turns#configuring-turn-detection)
