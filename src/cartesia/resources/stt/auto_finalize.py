@@ -71,7 +71,7 @@ class AutoFinalizeResource(SyncAPIResource):
         This is the recommended STT method for building voice agents.
 
         Usage:
-          - Send audio in chunks (e.g. 100 ms) using `send raw`.
+          - Send audio in chunks (e.g. 80 ms) using `send raw`.
           - Send JSON commands using `send`.
 
 
@@ -137,7 +137,7 @@ class AsyncAutoFinalizeResource(AsyncAPIResource):
         This is the recommended STT method for building voice agents.
 
         Usage:
-          - Send audio in chunks (e.g. 100 ms) using `send raw`.
+          - Send audio in chunks (e.g. 80 ms) using `send raw`.
           - Send JSON commands using `send`.
 
 

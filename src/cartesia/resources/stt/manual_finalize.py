@@ -70,7 +70,7 @@ class ManualFinalizeResource(SyncAPIResource):
 
         Basic usage:
           1. Connect to the WebSocket with appropriate query parameters
-          2. Send audio in small chunks (e.g. 100ms) using the `send raw` method
+          2. Send audio in small chunks (e.g. 80ms) using the `send raw` method
           3. Send `finalize` when the user is done speaking using the `send` method
           4. Receive transcripts (each message is a delta and is not cumulative)
           5. Repeat 2-4
@@ -130,7 +130,7 @@ class AsyncManualFinalizeResource(AsyncAPIResource):
 
         Basic usage:
           1. Connect to the WebSocket with appropriate query parameters
-          2. Send audio in small chunks (e.g. 100ms) using the `send raw` method
+          2. Send audio in small chunks (e.g. 80ms) using the `send raw` method
           3. Send `finalize` when the user is done speaking using the `send` method
           4. Receive transcripts (each message is a delta and is not cumulative)
           5. Repeat 2-4
