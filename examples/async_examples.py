@@ -536,7 +536,7 @@ async def stt_auto_finalize_websocket_async(client: AsyncCartesia, *args: str) -
             sample_rate = wf.getframerate()
             chunks = []
             while True:
-                data = wf.readframes(sample_rate // 10)  # 100ms per chunk
+                data = wf.readframes(sample_rate * 80 // 1000)  # 80ms per chunk
                 if not data:
                     break
                 chunks.append(data)
@@ -554,7 +554,7 @@ async def stt_auto_finalize_websocket_async(client: AsyncCartesia, *args: str) -
             language="en",
         )
         audio = await tts_response.read()
-        chunk_bytes = (sample_rate * 2) // 10  # 100ms of pcm_s16le (2 bytes/sample)
+        chunk_bytes = (sample_rate * 80 // 1000) * 2  # 80ms of pcm_s16le (2 bytes/sample)
         chunks = [audio[i : i + chunk_bytes] for i in range(0, len(audio), chunk_bytes)]
 
     # Concatenate transcripts from all turn.end events to get the full transcript
@@ -570,8 +570,8 @@ async def stt_auto_finalize_websocket_async(client: AsyncCartesia, *args: str) -
         async def send_audio() -> None:
             for chunk in chunks:
                 await connection.send_raw(chunk)
-                # Pace at real-time (100ms per chunk)
-                await asyncio.sleep(0.1)
+                # Pace at real-time (80ms per chunk)
+                await asyncio.sleep(0.08)
             # Flush remaining audio and close the session.
             await connection.send({"type": "close"})
 
@@ -604,7 +604,7 @@ async def stt_manual_finalize_websocket_async(client: AsyncCartesia, *args: str)
     """Async realtime STT (manual finalize): recommended for push-to-talk apps.
 
     Generates test audio via TTS, pushes it into the STT WebSocket in real-time
-    100ms chunks, then sends `finalize` to trigger transcription of the buffered
+    80ms chunks, then sends `finalize` to trigger transcription of the buffered
     audio. Sends audio and receives events concurrently via ``asyncio.gather``.
 
     You control when the model emits transcripts by sending `finalize`.
@@ -645,10 +645,10 @@ async def stt_manual_finalize_websocket_async(client: AsyncCartesia, *args: str)
                 language="en",
             )
             audio = await tts_response.read()
-            chunk_bytes = (sample_rate * 2) // 10  # 100ms of pcm_s16le (2 bytes/sample)
+            chunk_bytes = (sample_rate * 80 // 1000) * 2  # 80ms of pcm_s16le (2 bytes/sample)
             for i in range(0, len(audio), chunk_bytes):
                 await connection.send_raw(audio[i : i + chunk_bytes])
-                await asyncio.sleep(0.1)  # each chunk is 100ms of audio — pace sends to match real time
+                await asyncio.sleep(0.08)  # each chunk is 80ms of audio — pace sends to match real time
             # Triggers transcription of buffered audio.
             await connection.send("finalize")
 

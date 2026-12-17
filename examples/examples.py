@@ -686,7 +686,7 @@ def stt_auto_finalize_websocket(client: Cartesia, *args: str) -> None:
             sample_rate = wf.getframerate()
             chunks = []
             while True:
-                data = wf.readframes(sample_rate // 10)  # 100ms per chunk
+                data = wf.readframes(sample_rate * 80 // 1000)  # 80ms per chunk
                 if not data:
                     break
                 chunks.append(data)
@@ -703,7 +703,7 @@ def stt_auto_finalize_websocket(client: Cartesia, *args: str) -> None:
             output_format={"container": "raw", "encoding": encoding, "sample_rate": sample_rate},
             language="en",
         ).read()
-        chunk_bytes = (sample_rate * 2) // 10  # 100ms of pcm_s16le (2 bytes/sample)
+        chunk_bytes = (sample_rate * 80 // 1000) * 2  # 80ms of pcm_s16le (2 bytes/sample)
         chunks = [audio[i : i + chunk_bytes] for i in range(0, len(audio), chunk_bytes)]
 
     # Concatenate transcripts from all turn.end events to get the full transcript
@@ -717,7 +717,7 @@ def stt_auto_finalize_websocket(client: Cartesia, *args: str) -> None:
     ) as connection:
         for chunk in chunks:
             connection.send_raw(chunk)
-            time.sleep(0.1)  # each chunk is 100ms of audio — pace sends to match real time
+            time.sleep(0.08)  # each chunk is 80ms of audio — pace sends to match real time
 
         # Flush remaining audio and close the session cleanly.
         connection.send({"type": "close"})
@@ -747,7 +747,7 @@ def stt_manual_finalize_websocket(client: Cartesia, *args: str) -> None:
     """Realtime STT (manual finalize): recommended for push-to-talk apps.
 
     Generates test audio via TTS, pushes it into the STT WebSocket in real-time
-    100ms chunks, then sends `finalize` to trigger transcription of the buffered
+    80ms chunks, then sends `finalize` to trigger transcription of the buffered
     audio.
 
     You control when the model emits transcripts by sending `finalize`.
@@ -785,10 +785,10 @@ def stt_manual_finalize_websocket(client: Cartesia, *args: str) -> None:
                 output_format={"container": "raw", "encoding": encoding, "sample_rate": sample_rate},
                 language="en",
             ).read()
-            chunk_bytes = (sample_rate * 2) // 10  # 100ms of pcm_s16le (2 bytes/sample)
+            chunk_bytes = (sample_rate * 80 // 1000) * 2  # 80ms of pcm_s16le (2 bytes/sample)
             for i in range(0, len(audio), chunk_bytes):
                 connection.send_raw(audio[i : i + chunk_bytes])
-                time.sleep(0.1)  # each chunk is 100ms of audio — pace sends to match real time
+                time.sleep(0.08)  # each chunk is 80ms of audio — pace sends to match real time
             # Triggers transcription of buffered audio.
             connection.send("finalize")
 
