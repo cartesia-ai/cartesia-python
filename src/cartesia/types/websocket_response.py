@@ -45,8 +45,9 @@ class Chunk(BaseModel):
 
     flush_id: Optional[int] = None
     """
-    An identifier corresponding to the number of flush commands that have been sent
-    for this context. Starts at 1.
+    Index of the flush segment this message belongs to within the context. Starts at
+    0 before the first flush and increments by 1 after each `flush_done` message. A
+    `flush_done` message carries the index of the segment it completes.
 
     This can be used to map chunks of audio to certain transcript submissions.
     """
@@ -79,8 +80,9 @@ class FlushDone(BaseModel):
 
     flush_id: int
     """
-    An identifier corresponding to the number of flush commands that have been sent
-    for this context. Starts at 1.
+    Index of the flush segment this message belongs to within the context. Starts at
+    0 before the first flush and increments by 1 after each `flush_done` message. A
+    `flush_done` message carries the index of the segment it completes.
 
     This can be used to map chunks of audio to certain transcript submissions.
     """
@@ -124,8 +126,9 @@ class Timestamps(BaseModel):
 
     flush_id: Optional[int] = None
     """
-    An identifier corresponding to the number of flush commands that have been sent
-    for this context. Starts at 1.
+    Index of the flush segment this message belongs to within the context. Starts at
+    0 before the first flush and increments by 1 after each `flush_done` message. A
+    `flush_done` message carries the index of the segment it completes.
 
     This can be used to map chunks of audio to certain transcript submissions.
     """
@@ -193,8 +196,9 @@ class PhonemeTimestamps(BaseModel):
 
     flush_id: Optional[int] = None
     """
-    An identifier corresponding to the number of flush commands that have been sent
-    for this context. Starts at 1.
+    Index of the flush segment this message belongs to within the context. Starts at
+    0 before the first flush and increments by 1 after each `flush_done` message. A
+    `flush_done` message carries the index of the segment it completes.
 
     This can be used to map chunks of audio to certain transcript submissions.
     """
