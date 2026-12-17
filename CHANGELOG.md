@@ -1,5 +1,24 @@
 # Changelog
 
+## [5.7.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.6.1...v5.7.0) (2026-12-17)
+
+
+### Features
+
+* **agents:** add initial_message to language presets ([8e3a318](https://github.com/cartesia-ai/cartesia-python/commit/8e3a31800319dabdd27427abae05f717203d1c94))
+
+
+### Bug Fixes
+
+* use live accent ids in AttachVoiceAccent ([1bb6526](https://github.com/cartesia-ai/cartesia-python/commit/1bb65265f88a8d91c6002b262c80a6bfe29b7e61))
+
+
+### Documentation
+
+* **examples:** use 80 ms chunks for streaming STT ([#147](https://github.com/cartesia-ai/cartesia-python/issues/147)) ([0cfba42](https://github.com/cartesia-ai/cartesia-python/commit/0cfba4280ab7ae4f63ffc621d04ca2bc9bf3dfe8))
+* flush_id starts at 0, not 1 ([#36](https://github.com/cartesia-ai/cartesia-python/issues/36)) ([4b1723a](https://github.com/cartesia-ai/cartesia-python/commit/4b1723aca1ea2f6d58e99e7a40a5078315c43b36))
+* **stt:** suggest 80 ms audio chunks in websocket descriptions ([8f43c45](https://github.com/cartesia-ai/cartesia-python/commit/8f43c450a43fb3afc4fb81dd048259bbaaa57dc3))
+
 ## [5.6.1](https://github.com/cartesia-ai/cartesia-python/compare/v5.6.0...v5.6.1) (2026-12-17)
 
 
