@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.6.1](https://github.com/cartesia-ai/cartesia-python/compare/v5.6.0...v5.6.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **stt:** correct turn detection defaults and end timeout description ([c355823](https://github.com/cartesia-ai/cartesia-python/commit/c355823c42879795593681ec92ca3b728058fe31))
+
+
+### Chores
+
+* update uv.lock to 5.6.0 ([#43](https://github.com/cartesia-ai/cartesia-python/issues/43)) ([25ac155](https://github.com/cartesia-ai/cartesia-python/commit/25ac1554afd9be2b1a8dd2a0d254632d7d7f7c8b))
+
 ## [5.6.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.5.0...v5.6.0) (2026-12-16)
 
 
