@@ -226,7 +226,7 @@ wheels = [
 
 [[package]]
 name = "cartesia"
-version = "5.6.0"
+version = "5.6.1"
 source = { editable = "." }
 dependencies = [
     { name = "anyio" },
