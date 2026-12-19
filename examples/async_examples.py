@@ -141,7 +141,7 @@ async def tts_websocket_basic_async(client: AsyncCartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with: ffplay -f s16le -ar 44100 {filename}")
@@ -172,7 +172,7 @@ async def tts_websocket_continuations_async(client: AsyncCartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with: ffplay -f s16le -ar 44100 {filename}")
@@ -227,7 +227,7 @@ async def tts_websocket_flushing_async(client: AsyncCartesia) -> None:
                 print(f"Flush done received for flush_id: {response.flush_id}")
 
             elif response.type == "error":
-                print(f"error: {response.message or response.title}")
+                raise Exception(f"{response.title}: {response.message}")
 
         for f in files.values():
             f.close()
@@ -266,7 +266,7 @@ async def tts_websocket_emotion_async(client: AsyncCartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with: ffplay -f s16le -ar 44100 {filename}")
@@ -300,7 +300,7 @@ async def tts_websocket_speed_async(client: AsyncCartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with: ffplay -f s16le -ar 44100 {filename}")
@@ -352,7 +352,7 @@ async def tts_websocket_concurrent_receives_async(client: AsyncCartesia) -> None
                     if response.type == "chunk" and response.audio:
                         f.write(response.audio)
                     elif response.type == "error":
-                        print(f"error: {response.message or response.title}")
+                        raise Exception(f"{response.title}: {response.message}")
 
         filename1 = f"tts_concurrent_async_ctx1_{timestamp}.pcm"
         filename2 = f"tts_concurrent_async_ctx2_{timestamp}.pcm"

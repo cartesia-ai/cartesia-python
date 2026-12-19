@@ -218,7 +218,7 @@ def tts_websocket_basic(client: Cartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with:\n  $ ffplay -f s16le -ar 44100 {filename}")
@@ -255,7 +255,7 @@ def tts_websocket_continuations(client: Cartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with:\n  $ ffplay -f s16le -ar 44100 {filename}")
@@ -313,7 +313,7 @@ def tts_websocket_flushing(client: Cartesia) -> None:
                 print(f"Flush done received for flush_id: {response.flush_id}")
 
             elif response.type == "error":
-                print(f"error: {response.message or response.title}")
+                raise Exception(f"{response.title}: {response.message}")
 
         # Close all open files
         for f in files.values():
@@ -352,7 +352,7 @@ def tts_websocket_emotion(client: Cartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with: ffplay -f s16le -ar 44100 {filename}")
@@ -386,7 +386,7 @@ def tts_websocket_speed(client: Cartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved audio to {filename}")
         print(f"Play with: ffplay -f s16le -ar 44100 {filename}")
@@ -437,7 +437,7 @@ def tts_websocket_concurrent_receives(client: Cartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         # Receive from ctx2 — picks up queued events first
         filename2 = f"tts_concurrent_ctx2_{timestamp}.pcm"
@@ -446,7 +446,7 @@ def tts_websocket_concurrent_receives(client: Cartesia) -> None:
                 if response.type == "chunk" and response.audio:
                     f.write(response.audio)
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
         print(f"Saved context 1 audio to {filename1}")
         print(f"Saved context 2 audio to {filename2}")
@@ -482,7 +482,7 @@ def tts_websocket_response_handling(client: Cartesia) -> None:
                 elif response.type == "timestamps":
                     print("got timestamps")
                 elif response.type == "error":
-                    print(f"error: {response.message or response.title}")
+                    raise Exception(f"{response.title}: {response.message}")
 
                 if response.done:
                     break
