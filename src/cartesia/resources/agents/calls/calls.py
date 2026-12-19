@@ -91,7 +91,7 @@ class CallsResource(SyncAPIResource):
           from_number_id: Phone number ID to place calls from. The attached provider handles outbound
               calling for this number.
 
-          outbound_calls: Destinations and optional per-call dynamic variables
+          outbound_calls: Destinations, each with optional dynamic variables and configuration overrides
 
           max_call_duration_minutes: Optional maximum call duration in minutes.
 
@@ -415,7 +415,7 @@ class AsyncCallsResource(AsyncAPIResource):
           from_number_id: Phone number ID to place calls from. The attached provider handles outbound
               calling for this number.
 
-          outbound_calls: Destinations and optional per-call dynamic variables
+          outbound_calls: Destinations, each with optional dynamic variables and configuration overrides
 
           max_call_duration_minutes: Optional maximum call duration in minutes.
 

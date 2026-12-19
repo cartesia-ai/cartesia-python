@@ -50,6 +50,31 @@ class TestCalls:
             outbound_calls=[
                 {
                     "to_number": "to_number",
+                    "config_overrides": {
+                        "audio": {
+                            "input": {"noise_suppression": "off"},
+                            "output": {
+                                "emotion": "neutral",
+                                "speed": 0.6,
+                                "voice_id": "x",
+                            },
+                        },
+                        "initial_message": "initial_message",
+                        "initial_message_interruptions": "allow",
+                        "instructions": "x",
+                        "language": {
+                            "additional": ["string"],
+                            "presets": {
+                                "foo": {
+                                    "initial_message": "initial_message",
+                                    "normalization": "normalization",
+                                    "voice_id": "x",
+                                }
+                            },
+                            "primary": "en",
+                        },
+                        "speculative_generation": True,
+                    },
                     "dynamic_variables": {"foo": "string"},
                 }
             ],
@@ -377,6 +402,31 @@ class TestAsyncCalls:
             outbound_calls=[
                 {
                     "to_number": "to_number",
+                    "config_overrides": {
+                        "audio": {
+                            "input": {"noise_suppression": "off"},
+                            "output": {
+                                "emotion": "neutral",
+                                "speed": 0.6,
+                                "voice_id": "x",
+                            },
+                        },
+                        "initial_message": "initial_message",
+                        "initial_message_interruptions": "allow",
+                        "instructions": "x",
+                        "language": {
+                            "additional": ["string"],
+                            "presets": {
+                                "foo": {
+                                    "initial_message": "initial_message",
+                                    "normalization": "normalization",
+                                    "voice_id": "x",
+                                }
+                            },
+                            "primary": "en",
+                        },
+                        "speculative_generation": True,
+                    },
                     "dynamic_variables": {"foo": "string"},
                 }
             ],

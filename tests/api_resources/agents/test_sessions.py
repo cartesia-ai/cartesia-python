@@ -35,13 +35,15 @@ class TestSessions:
             agent_id="x",
             config_overrides={
                 "audio": {
+                    "input": {"noise_suppression": "off"},
                     "output": {
                         "emotion": "neutral",
                         "speed": 0.6,
                         "voice_id": "x",
-                    }
+                    },
                 },
                 "initial_message": "initial_message",
+                "initial_message_interruptions": "allow",
                 "instructions": "x",
                 "language": {
                     "additional": ["string"],
@@ -54,6 +56,7 @@ class TestSessions:
                     },
                     "primary": "en",
                 },
+                "speculative_generation": True,
             },
             dynamic_variables={"foo": "string"},
         )
@@ -108,13 +111,15 @@ class TestSessions:
             agent_id="x",
             config_overrides={
                 "audio": {
+                    "input": {"noise_suppression": "off"},
                     "output": {
                         "emotion": "neutral",
                         "speed": 0.6,
                         "voice_id": "x",
-                    }
+                    },
                 },
                 "initial_message": "initial_message",
+                "initial_message_interruptions": "allow",
                 "instructions": "x",
                 "language": {
                     "additional": ["string"],
@@ -127,6 +132,7 @@ class TestSessions:
                     },
                     "primary": "en",
                 },
+                "speculative_generation": True,
             },
             dynamic_variables={"foo": "string"},
         )
@@ -187,13 +193,15 @@ class TestAsyncSessions:
             agent_id="x",
             config_overrides={
                 "audio": {
+                    "input": {"noise_suppression": "off"},
                     "output": {
                         "emotion": "neutral",
                         "speed": 0.6,
                         "voice_id": "x",
-                    }
+                    },
                 },
                 "initial_message": "initial_message",
+                "initial_message_interruptions": "allow",
                 "instructions": "x",
                 "language": {
                     "additional": ["string"],
@@ -206,6 +214,7 @@ class TestAsyncSessions:
                     },
                     "primary": "en",
                 },
+                "speculative_generation": True,
             },
             dynamic_variables={"foo": "string"},
         )
@@ -260,13 +269,15 @@ class TestAsyncSessions:
             agent_id="x",
             config_overrides={
                 "audio": {
+                    "input": {"noise_suppression": "off"},
                     "output": {
                         "emotion": "neutral",
                         "speed": 0.6,
                         "voice_id": "x",
-                    }
+                    },
                 },
                 "initial_message": "initial_message",
+                "initial_message_interruptions": "allow",
                 "instructions": "x",
                 "language": {
                     "additional": ["string"],
@@ -279,6 +290,7 @@ class TestAsyncSessions:
                     },
                     "primary": "en",
                 },
+                "speculative_generation": True,
             },
             dynamic_variables={"foo": "string"},
         )

@@ -60,7 +60,7 @@ class BatchCreateParams(TypedDict, total=False):
 
 
 class Recipient(TypedDict, total=False):
-    """Destination and dynamic variables for one outbound call"""
+    """Destination and dynamic variables for one call in a batch"""
 
     to_number: Required[str]
     """

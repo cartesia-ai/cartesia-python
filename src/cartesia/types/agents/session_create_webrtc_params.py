@@ -12,6 +12,7 @@ __all__ = [
     "SessionCreateWebrtcParams",
     "ConfigOverrides",
     "ConfigOverridesAudio",
+    "ConfigOverridesAudioInput",
     "ConfigOverridesAudioOutput",
     "ConfigOverridesLanguage",
     "ConfigOverridesLanguagePresets",
@@ -20,13 +21,23 @@ __all__ = [
 
 class SessionCreateWebrtcParams(TypedDict, total=False):
     config_overrides: ConfigOverrides
-    """Per-call overrides using the same field structure as agent configuration.
+    """Override a managed agent's settings for this call.
 
-    Omitted fields use the agent's published configuration.
+    Only the fields listed here can be overridden. Omitted fields inherit their
+    values from the selected agent version.
     """
 
     dynamic_variables: Dict[str, Union[str, float, bool]]
     """Trusted values that Cartesia stores on the call and supplies to the agent."""
+
+
+class ConfigOverridesAudioInput(TypedDict, total=False):
+    noise_suppression: Literal["off", "auto", "max"]
+    """Noise suppression applied to incoming audio during this call.
+
+    Use `off` to disable it, `auto` for the default level, or `max` for stronger
+    suppression.
+    """
 
 
 class ConfigOverridesAudioOutput(TypedDict, total=False):
@@ -48,6 +59,8 @@ class ConfigOverridesAudioOutput(TypedDict, total=False):
 
 
 class ConfigOverridesAudio(TypedDict, total=False):
+    input: ConfigOverridesAudioInput
+
     output: ConfigOverridesAudioOutput
 
 
@@ -203,9 +216,9 @@ class ConfigOverridesLanguage(TypedDict, total=False):
 
 
 class ConfigOverrides(TypedDict, total=False):
-    """Per-call overrides using the same field structure as agent configuration.
+    """Override a managed agent's settings for this call.
 
-    Omitted fields use the agent's published configuration.
+    Only the fields listed here can be overridden. Omitted fields inherit their values from the selected agent version.
     """
 
     audio: ConfigOverridesAudio
@@ -218,7 +231,21 @@ class ConfigOverrides(TypedDict, total=False):
     instead.
     """
 
+    initial_message_interruptions: Literal["allow", "ignore", "respond_after"]
+    """
+    Controls how the agent handles interruptions while `initial_message` plays
+    during this call. `allow` lets the caller interrupt it, `ignore` plays it in
+    full without replying, and `respond_after` plays it in full, then replies.
+    """
+
     instructions: str
     """Instructions that define the agent's behavior for this call."""
 
     language: ConfigOverridesLanguage
+
+    speculative_generation: bool
+    """
+    When enabled, starts generating an LLM response eagerly during this call to
+    reduce perceived latency, before confirming that the user's turn has ended. May
+    increase LLM costs.
+    """

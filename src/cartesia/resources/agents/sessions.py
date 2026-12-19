@@ -63,8 +63,9 @@ class SessionsResource(SyncAPIResource):
         including returned session tokens, cannot create sessions.
 
         Args:
-          config_overrides: Per-call overrides using the same field structure as agent configuration.
-              Omitted fields use the agent's published configuration.
+          config_overrides: Override a managed agent's settings for this call. Only the fields listed here
+              can be overridden. Omitted fields inherit their values from the selected agent
+              version.
 
           dynamic_variables: Trusted values that Cartesia stores on the call and supplies to the agent.
 
@@ -112,8 +113,9 @@ class SessionsResource(SyncAPIResource):
         key; access tokens, including returned session tokens, cannot create sessions.
 
         Args:
-          config_overrides: Per-call overrides using the same field structure as agent configuration.
-              Omitted fields use the agent's published configuration.
+          config_overrides: Override a managed agent's settings for this call. Only the fields listed here
+              can be overridden. Omitted fields inherit their values from the selected agent
+              version.
 
           dynamic_variables: Trusted values that Cartesia stores on the call and supplies to the agent.
 
@@ -182,8 +184,9 @@ class AsyncSessionsResource(AsyncAPIResource):
         including returned session tokens, cannot create sessions.
 
         Args:
-          config_overrides: Per-call overrides using the same field structure as agent configuration.
-              Omitted fields use the agent's published configuration.
+          config_overrides: Override a managed agent's settings for this call. Only the fields listed here
+              can be overridden. Omitted fields inherit their values from the selected agent
+              version.
 
           dynamic_variables: Trusted values that Cartesia stores on the call and supplies to the agent.
 
@@ -231,8 +234,9 @@ class AsyncSessionsResource(AsyncAPIResource):
         key; access tokens, including returned session tokens, cannot create sessions.
 
         Args:
-          config_overrides: Per-call overrides using the same field structure as agent configuration.
-              Omitted fields use the agent's published configuration.
+          config_overrides: Override a managed agent's settings for this call. Only the fields listed here
+              can be overridden. Omitted fields inherit their values from the selected agent
+              version.
 
           dynamic_variables: Trusted values that Cartesia stores on the call and supplies to the agent.
 
