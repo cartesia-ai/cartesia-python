@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.7.1](https://github.com/cartesia-ai/cartesia-python/compare/v5.7.0...v5.7.1) (2026-12-19)
+
+
+### Documentation
+
+* **examples:** raise on WebSocket error events instead of printing ([#40](https://github.com/cartesia-ai/cartesia-python/issues/40)) ([6bd6a7b](https://github.com/cartesia-ai/cartesia-python/commit/6bd6a7b892ec5ba6a20d86e6248c232c646490d4))
+
 ## [5.7.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.6.1...v5.7.0) (2026-12-17)
 
 
