@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.8.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.7.0...v5.8.0) (2026-12-19)
+
+
+### Features
+
+* **agents:** add config_overrides to outbound calls ([d4936d7](https://github.com/cartesia-ai/cartesia-python/commit/d4936d7c4b0f20dd5cf1f66776b17a5017026fca))
+
+
+### Documentation
+
+* **examples:** raise on WebSocket error events instead of printing ([#40](https://github.com/cartesia-ai/cartesia-python/issues/40)) ([6bd6a7b](https://github.com/cartesia-ai/cartesia-python/commit/6bd6a7b892ec5ba6a20d86e6248c232c646490d4))
+
 ## [5.7.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.6.1...v5.7.0) (2026-12-17)
 
 
