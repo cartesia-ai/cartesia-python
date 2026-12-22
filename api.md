@@ -68,6 +68,7 @@ Types:
 ```python
 from cartesia.types.agents import (
     ManagedWebhook,
+    ManagedWebhookTestResult,
     ManagedWebhookCreateResponse,
     ManagedWebhookListResponse,
 )
@@ -80,6 +81,7 @@ Methods:
 - <code title="patch /v1/agents/webhooks/{webhook_id}">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">update</a>(webhook_id, \*\*<a href="src/cartesia/types/agents/managed_webhook_update_params.py">params</a>) -> <a href="./src/cartesia/types/agents/managed_webhook.py">ManagedWebhook</a></code>
 - <code title="get /v1/agents/webhooks">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">list</a>(\*\*<a href="src/cartesia/types/agents/managed_webhook_list_params.py">params</a>) -> <a href="./src/cartesia/types/agents/managed_webhook_list_response.py">ManagedWebhookListResponse</a></code>
 - <code title="delete /v1/agents/webhooks/{webhook_id}">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">delete</a>(webhook_id) -> None</code>
+- <code title="post /v1/agents/webhooks/{webhook_id}/test">client.agents.managed_webhooks.<a href="./src/cartesia/resources/agents/managed_webhooks.py">send_test_event</a>(webhook_id) -> <a href="./src/cartesia/types/agents/managed_webhook_test_result.py">ManagedWebhookTestResult</a></code>
 
 ## Versions
 

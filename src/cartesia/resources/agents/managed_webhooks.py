@@ -19,6 +19,7 @@ from ..._response import (
 from ..._base_client import make_request_options
 from ...types.agents import managed_webhook_list_params, managed_webhook_create_params, managed_webhook_update_params
 from ...types.agents.managed_webhook import ManagedWebhook
+from ...types.agents.managed_webhook_test_result import ManagedWebhookTestResult
 from ...types.agents.managed_webhook_list_response import ManagedWebhookListResponse
 from ...types.agents.managed_webhook_create_response import ManagedWebhookCreateResponse
 
@@ -271,6 +272,47 @@ class ManagedWebhooksResource(SyncAPIResource):
             cast_to=NoneType,
         )
 
+    def send_test_event(
+        self,
+        webhook_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ManagedWebhookTestResult:
+        """
+        Sends a signed `webhook_test` event with the body
+        `{"type":"webhook_test","timestamp":"...","data":{"webhook_id":"..."}}`. Check
+        `status` to see whether delivery succeeded. Failed test webhooks are not
+        retried. If Cartesia cannot confirm the result within about 20 seconds, the API
+        returns 504. The event may still arrive. Check your logs before testing again.
+        Legacy webhooks cannot be tested. Test events are limited to 10 requests per
+        minute per account.
+
+        Args:
+          webhook_id: Unique identifier for the webhook
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not webhook_id:
+            raise ValueError(f"Expected a non-empty value for `webhook_id` but received {webhook_id!r}")
+        return self._post(
+            path_template("/v1/agents/webhooks/{webhook_id}/test", webhook_id=webhook_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ManagedWebhookTestResult,
+        )
+
 
 class AsyncManagedWebhooksResource(AsyncAPIResource):
     @cached_property
@@ -518,6 +560,47 @@ class AsyncManagedWebhooksResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def send_test_event(
+        self,
+        webhook_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ManagedWebhookTestResult:
+        """
+        Sends a signed `webhook_test` event with the body
+        `{"type":"webhook_test","timestamp":"...","data":{"webhook_id":"..."}}`. Check
+        `status` to see whether delivery succeeded. Failed test webhooks are not
+        retried. If Cartesia cannot confirm the result within about 20 seconds, the API
+        returns 504. The event may still arrive. Check your logs before testing again.
+        Legacy webhooks cannot be tested. Test events are limited to 10 requests per
+        minute per account.
+
+        Args:
+          webhook_id: Unique identifier for the webhook
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not webhook_id:
+            raise ValueError(f"Expected a non-empty value for `webhook_id` but received {webhook_id!r}")
+        return await self._post(
+            path_template("/v1/agents/webhooks/{webhook_id}/test", webhook_id=webhook_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ManagedWebhookTestResult,
+        )
+
 
 class ManagedWebhooksResourceWithRawResponse:
     def __init__(self, managed_webhooks: ManagedWebhooksResource) -> None:
@@ -537,6 +620,9 @@ class ManagedWebhooksResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             managed_webhooks.delete,
+        )
+        self.send_test_event = to_raw_response_wrapper(
+            managed_webhooks.send_test_event,
         )
 
 
@@ -559,6 +645,9 @@ class AsyncManagedWebhooksResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             managed_webhooks.delete,
         )
+        self.send_test_event = async_to_raw_response_wrapper(
+            managed_webhooks.send_test_event,
+        )
 
 
 class ManagedWebhooksResourceWithStreamingResponse:
@@ -580,6 +669,9 @@ class ManagedWebhooksResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             managed_webhooks.delete,
         )
+        self.send_test_event = to_streamed_response_wrapper(
+            managed_webhooks.send_test_event,
+        )
 
 
 class AsyncManagedWebhooksResourceWithStreamingResponse:
@@ -600,4 +692,7 @@ class AsyncManagedWebhooksResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             managed_webhooks.delete,
+        )
+        self.send_test_event = async_to_streamed_response_wrapper(
+            managed_webhooks.send_test_event,
         )
