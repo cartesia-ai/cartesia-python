@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.9.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.8.0...v5.9.0) (2026-12-22)
+
+
+### Features
+
+* **agents:** send a test event to a webhook ([59e8349](https://github.com/cartesia-ai/cartesia-python/commit/59e8349ce0447b5c743694056c4cb319c8e0dd68))
+* **voices:** add najdi-arabic and ecuadorian accents ([263383d](https://github.com/cartesia-ai/cartesia-python/commit/263383d238d01f85a69b4a5fc34793331ef1d249))
+
 ## [5.8.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.7.0...v5.8.0) (2026-12-19)
 
 
