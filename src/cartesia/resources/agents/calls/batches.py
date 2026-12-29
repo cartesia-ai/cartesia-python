@@ -78,7 +78,10 @@ class BatchesResource(SyncAPIResource):
 
           name: A label for the batch.
 
-          recipients: Destinations and optional per-call dynamic variables
+          recipients: Destinations, each with optional dynamic variables and configuration overrides.
+
+              Each recipient's `config_overrides` are validated when the batch is created and
+              again when its call is dialed.
 
           max_call_duration_minutes: Maximum call duration in minutes. Omit to use the default (480 minutes).
 
@@ -339,7 +342,10 @@ class AsyncBatchesResource(AsyncAPIResource):
 
           name: A label for the batch.
 
-          recipients: Destinations and optional per-call dynamic variables
+          recipients: Destinations, each with optional dynamic variables and configuration overrides.
+
+              Each recipient's `config_overrides` are validated when the batch is created and
+              again when its call is dialed.
 
           max_call_duration_minutes: Maximum call duration in minutes. Omit to use the default (480 minutes).
 

@@ -31,7 +31,11 @@ class CallCreateParams(TypedDict, total=False):
     """
 
     outbound_calls: Required[Iterable[OutboundCall]]
-    """Destinations, each with optional dynamic variables and configuration overrides"""
+    """Destinations, each with optional dynamic variables and configuration overrides.
+
+    If a destination's `config_overrides` are invalid, Cartesia skips that
+    destination and returns the reason in `calls[].error`.
+    """
 
     max_call_duration_minutes: int
     """Optional maximum call duration in minutes."""

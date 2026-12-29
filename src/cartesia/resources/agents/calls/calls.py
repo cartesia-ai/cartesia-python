@@ -91,7 +91,10 @@ class CallsResource(SyncAPIResource):
           from_number_id: Phone number ID to place calls from. The attached provider handles outbound
               calling for this number.
 
-          outbound_calls: Destinations, each with optional dynamic variables and configuration overrides
+          outbound_calls: Destinations, each with optional dynamic variables and configuration overrides.
+
+              If a destination's `config_overrides` are invalid, Cartesia skips that
+              destination and returns the reason in `calls[].error`.
 
           max_call_duration_minutes: Optional maximum call duration in minutes.
 
@@ -415,7 +418,10 @@ class AsyncCallsResource(AsyncAPIResource):
           from_number_id: Phone number ID to place calls from. The attached provider handles outbound
               calling for this number.
 
-          outbound_calls: Destinations, each with optional dynamic variables and configuration overrides
+          outbound_calls: Destinations, each with optional dynamic variables and configuration overrides.
+
+              If a destination's `config_overrides` are invalid, Cartesia skips that
+              destination and returns the reason in `calls[].error`.
 
           max_call_duration_minutes: Optional maximum call duration in minutes.
 
