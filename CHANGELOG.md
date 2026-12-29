@@ -1,5 +1,24 @@
 # Changelog
 
+## [5.9.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.8.0...v5.9.0) (2026-12-29)
+
+
+### Features
+
+* **agents:** add config_overrides to batch call recipients ([44af87c](https://github.com/cartesia-ai/cartesia-python/commit/44af87c5ba554ddd320af227ff248ac667ae1f4e))
+* **agents:** send a test event to a webhook ([59e8349](https://github.com/cartesia-ai/cartesia-python/commit/59e8349ce0447b5c743694056c4cb319c8e0dd68))
+* **voices:** add najdi-arabic and ecuadorian accents ([263383d](https://github.com/cartesia-ai/cartesia-python/commit/263383d238d01f85a69b4a5fc34793331ef1d249))
+
+
+### Documentation
+
+* **examples:** small fixes to TTS, STT and infill examples ([#41](https://github.com/cartesia-ai/cartesia-python/issues/41)) ([d55db9c](https://github.com/cartesia-ai/cartesia-python/commit/d55db9c32163a3192deea4481714d66ce3539d37))
+
+
+### Build System
+
+* **deps:** bump astral-sh/setup-uv from 10.4.1 to 10.4.2 ([#42](https://github.com/cartesia-ai/cartesia-python/issues/42)) ([80efbb5](https://github.com/cartesia-ai/cartesia-python/commit/80efbb598483cb1fa2a4bbdba1a1220477be42be))
+
 ## [5.8.0](https://github.com/cartesia-ai/cartesia-python/compare/v5.7.0...v5.8.0) (2026-12-19)
 
 
