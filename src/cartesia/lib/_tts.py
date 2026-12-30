@@ -756,10 +756,10 @@ class WebSocketContext:
                 if my_queue is not None:
                     try:
                         event = my_queue.get_nowait()
-                        yield event
                         if event.type in ("done", "error"):
                             done = True
-                            return
+                            break
+                        yield event
                         continue
                     except queue.Empty:
                         pass
@@ -779,24 +779,20 @@ class WebSocketContext:
                 event_ctx = event.context_id if hasattr(event, "context_id") else None
 
                 if event_ctx == self._context_id:
-                    yield event
-                    if event.type in ("done", "error"):
-                        done = True
-                        return
+                    done = event.type in ("done", "error")
                 elif event_ctx is not None and event_ctx in self._connection._context_queues:
                     self._connection._context_queues[event_ctx].put(event)
+                    continue
                 elif not hasattr(event, "context_id") and event.type in ("done", "error"):
                     # Global events without context_id
-                    yield event
-                    if event.type in ("done", "error"):
-                        done = True
-                        return
+                    done = True
                 else:
                     # Unregistered context — yield for backwards compat
-                    yield event
-                    if event.type == "done":
-                        done = True
-                        return
+                    done = event.type == "done"
+
+                if done:
+                    break
+                yield event
         finally:
             # Only unregister the queue if the context completed.  If the
             # consumer exited early (break / cancel), keep the queue so
@@ -804,6 +800,9 @@ class WebSocketContext:
             # leaking into other contexts via the fallback path.
             if done:
                 self._connection._context_queues.pop(self._context_id, None)
+
+        # Callers may stop iterating as soon as they receive the terminal event.
+        yield event
 
 
 class AsyncWebSocketContext:
@@ -1012,13 +1011,16 @@ class AsyncWebSocketContext:
                     done = True
                     raise
 
-                yield event
                 if event.type in ("done", "error"):
                     done = True
-                    return
+                    break
+                yield event
         finally:
             if done:
                 self._connection._context_queues.pop(self._context_id, None)
+
+        # Callers may stop iterating as soon as they receive the terminal event.
+        yield event
 
 
 class BackcompatWebSocketTtsOutput(BaseModel):
