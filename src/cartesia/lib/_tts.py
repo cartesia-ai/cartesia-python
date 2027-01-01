@@ -370,7 +370,9 @@ class TTSResourceConnection:
         If you want to parse the message into a `WebsocketResponse` object like `.recv()` does,
         then you can call `.parse_event(data)`.
         """
-        message = self._connection.recv(decode=False, timeout=timeout)
+        message = self._connection.recv(timeout=timeout)
+        if isinstance(message, str):
+            message = message.encode("utf-8")
         self._logger.debug(f"Received websocket message: %s", message)
         return message
 
