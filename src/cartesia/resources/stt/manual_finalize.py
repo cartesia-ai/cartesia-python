@@ -702,7 +702,9 @@ class ManualFinalizeResourceConnection:
         If you want to parse the message into a `STTManualFinalizeWebsocketResponse` object like `.recv()` does,
         then you can call `.parse_event(data)`.
         """
-        message = self._connection.recv(decode=False)
+        message = self._connection.recv()
+        if isinstance(message, str):
+            message = message.encode("utf-8")
         log.debug(f"Received WebSocket message: %s", message)
         return message
 
