@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from typing import Any, cast
+from unittest.mock import Mock
 
 import httpx
 import pytest
@@ -9,7 +10,7 @@ import pytest
 from cartesia import Cartesia, AsyncCartesia
 from cartesia._types import Omit
 from cartesia._models import FinalRequestOptions
-from cartesia.lib._tts import AsyncWebSocketContext, AsyncTTSResourceConnection
+from cartesia.lib._tts import AsyncWebSocketContext, TTSResourceConnection, AsyncTTSResourceConnection
 from cartesia._base_client import make_request_options
 
 
@@ -140,6 +141,40 @@ def test_stt_auto_finalize_websocket_query_omits_values(client: Cartesia, monkey
         "sample_rate": "16000",
         "keep": "1",
     }
+
+
+@pytest.mark.parametrize("event_type", ["done", "error"])
+@pytest.mark.parametrize("queued", [False, True])
+def test_receive_releases_context_on_terminal_event(event_type: str, queued: bool) -> None:
+    socket = Mock()
+    connection = TTSResourceConnection(socket)
+    context = connection.context("ctx")
+    raw = f'{{"type":"{event_type}","context_id":"ctx","done":true,"status_code":200}}'
+    if queued:
+        connection._context_queues["ctx"].put(connection.parse_event(raw))
+    else:
+        socket.recv.return_value = raw.encode()
+
+    events = context.receive()
+    assert next(events).type == event_type
+    # A caller may stop here without requesting another event.
+    connection.context("ctx")
+    assert list(events) == []
+    assert "ctx" in connection._context_queues
+
+
+@pytest.mark.parametrize("event_type", ["done", "error"])
+async def test_async_receive_releases_context_on_terminal_event(event_type: str) -> None:
+    connection = AsyncTTSResourceConnection(cast(Any, object()))
+    context = connection.context("ctx")
+    raw = f'{{"type":"{event_type}","context_id":"ctx","done":true,"status_code":200}}'
+    await connection._context_queues["ctx"].put(connection.parse_event(raw))
+
+    events = context.receive()
+    assert (await events.__anext__()).type == event_type
+    connection.context("ctx")
+    assert [event async for event in events] == []
+    assert "ctx" in connection._context_queues
 
 
 async def test_async_receive_cleans_up_context_queue_on_timeout() -> None:
